@@ -133,3 +133,6 @@ code{font: .9em/1.6 "Liberation Mono",monospace}.hint,.citation{font-size:15px;c
 }
 @media screen and (max-width:365px){.side{justify-content:flex-start;gap:7px 14px}.article[data-case=credit] #lab th:first-child{min-width:3em}}
 @media print{.labtop button{display:none}.article #materials p {break-inside:avoid}.lab .feedback{break-inside:avoid}}
+.range-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.range-head b{color:var(--blue);font-size:15px}.plot figcaption small{text-align:left}
+@media print{.range-head b{font-size:10pt}}

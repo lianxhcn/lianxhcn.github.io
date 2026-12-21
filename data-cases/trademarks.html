@@ -33,7 +33,7 @@
 <p>这里的概率指市场事前预期商标能通过审查并公告的概率。公告之后能否注册是下一阶段的问题。均分也只是缺少单项信息时采用的分配假设。</p>
 <p>另设一组独立的教学条件。给定过滤后收益率为 0.4%，公告前市值为 20 亿美元，对应 800 万美元的市值增量。这个 0.4% 是为试算给定的输入，不能由表 1 的三个日收益率单独推算。</p>
 <div class="lab">
-<div class="labtop"><b>单项商标估值</b><button type="button" data-reset>恢复初值</button></div><label for="prior">事前成功公告概率 <b><output for="prior">80</output> %</b></label><input type="range" min="10" max="95" step="1" value="80" id="prior"><label for="events">同日相关事件数 <b><output for="events">2</output> 项</b></label><input type="range" min="1" max="8" step="1" value="2" id="events"><div class="feedback" aria-live="polite"></div></div>
+<div class="labtop"><b>单项商标估值</b><button type="button" data-reset>恢复初值</button></div><div class="range-head"><label for="prior">事前成功公告概率</label><b><output for="prior">80</output> %</b></div><input type="range" min="10" max="95" step="1" value="80" id="prior"><div class="range-head"><label for="events">同日相关事件数</label><b><output for="events">2</output> 项</b></div><input type="range" min="1" max="8" step="1" value="2" id="events"><div class="feedback" aria-live="polite"></div></div>
 <p>保持已经观测到的市值增量不变。事前成功概率越高，要解释相同的意外增量，模型推算的全部价值就越大。当概率接近 1 时，很小的概率估计误差也会明显改变结果。</p></section>
 <section id="distribution"><h2><span>05</span>如何理解一项“典型”商标的价值？</h2>
 <p>论文把不同年份的估值换算成 2021 年购买力。若某年价格指数是 80，以 2021 年为 100，该年的名义估值就应乘以 100/80 再参与跨年比较。</p>
