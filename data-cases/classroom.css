@@ -397,3 +397,54 @@ figcaption>small{display:block;text-align:left;font-weight:400}
  .article .scroll :is(th,td),#read .scroll :is(th,td),#netoutput :is(th,td){padding-block:1px;line-height:1.2}
  .article .scroll :is(th,td) code{line-height:inherit}
 }
+
+/* 教师资料：常驻申请入口、案例 02 的试读本和分组目录 */
+#teaching-notes,#payt-notes,#payt-contents{scroll-margin-top:22px}
+.tn-panel{display:grid;grid-template-columns:1fr 1.05fr;gap:26px 38px;margin-top:22px;padding:23px 25px 21px;border-left:4px solid #ffb600;background:#fff8e6}
+.tn-panel h3{font:700 19px/1.55 var(--sans);margin:0 0 7px}
+.tn-panel p,.tn-case p{color:#162a46;font:15px/1.85 var(--sans);text-align:left;margin:0}
+.tn-panel>div+div{border-left:1px solid #ddcfaa;padding-left:34px}
+.tn-panel>div{display:flex;flex-direction:column;min-width:0}
+.tn-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 19px;padding-top:15px;margin-top:auto}
+.tn-panel .btn{border-radius:2px;padding:9px 17px;font:600 15px/1.5 var(--sans)}
+.tn-panel a:not(.btn),.tn-case a,.tn-index summary{font:600 15px/1.65 var(--sans);color:#0047b4;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.tn-panel a:not(.btn):hover,.tn-case a:hover,.tn-index a:hover,.tn-index summary:hover{color:#052862}
+.tn-index{margin-top:12px;border-block:1px solid #c8d6e8}
+.tn-index summary{padding:14px 4px;text-decoration:none}
+.tn-index[open] summary{color:#0a2143}
+.tn-index>p{font:14px/1.8 var(--sans);color:#394962;margin:0 4px 20px}
+.tn-columns{display:grid;grid-template-columns:1fr 1fr;column-gap:42px}
+.tn-group{margin-bottom:22px}
+.tn-group h4{font:700 16px/1.6 var(--sans);margin:0 0 5px;padding:6px 9px;color:#0a2143;background:#ecf4ff}
+.tn-group h4 span,.tn-group li b{display:inline-block;min-width:3.2em;color:#1a4686}
+.tn-group ol{padding:0;margin:0;list-style:none}
+.tn-group li>*{display:flex;align-items:baseline;font:15px/1.65 var(--sans);padding:5px 9px;border-bottom:1px solid #e6ecf4}
+.tn-group li span{flex:1}
+.tn-group li b{font-weight:600;font-size:14px}
+.tn-group li em{font-style:normal;min-width:2em;text-align:right;font-variant-numeric:tabular-nums}
+.tn-group li i{padding-left:8px;font:600 13px/1.6 var(--sans)}
+.tn-group li a{color:#004bbd}
+.tn-group li a:hover{background:#edf5ff;text-decoration:underline;text-underline-offset:3px}
+.tn-case{padding:14px 18px;background:#f1f6ff;border-left:3px solid #145ad0;margin:0 0 22px}
+.tn-case strong{font:700 16px/1.6 var(--sans);margin-right:12px;color:#102e57}
+.tn-case .tn-actions{padding-top:6px}
+@media(max-width:900px){
+ .tn-panel,.tn-columns{grid-template-columns:minmax(0,1fr)}
+ .tn-panel{padding:17px 18px;gap:17px}
+ .tn-panel>div+div{border:0;border-top:1px solid #ddcfaa;padding:16px 0 0}
+ .tn-index .tn-group li>*{padding-inline:4px}
+}
+@media(max-width:600px){
+ .tn-panel h3{font-size:17px}
+ .tn-case{padding:12px 13px}
+ .tn-case strong{display:block;margin-bottom:3px}
+ .tn-panel .tn-actions,.tn-case .tn-actions{gap:9px 14px}
+ .tn-panel .btn{font-size:14px;padding:8px 11px}
+ .tn-group li>*{font-size:14px}
+ .tn-group h4 span,.tn-group li b{min-width:2.7em}
+}
+@media print{.tn-panel,.tn-case,.tn-index{display:none}}
+.jump-tn{color:#0047b4;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.jump-tn{white-space:nowrap}
+.tn-panel h3{text-wrap:balance}
+.tn-case .tn-actions a{font-size:14px}
