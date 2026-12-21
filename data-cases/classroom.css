@@ -347,11 +347,11 @@ header nav a[aria-current]:after,header nav a:hover:after{opacity:1}
 .fullcase thead th{font-weight:600}
 .fullcase th code,.fullcase td code{white-space:nowrap;font-size:.9em}
 .fullcase .scroll{overscroll-behavior-x:contain}
-.fullcase math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math,serif;white-space:nowrap}
+/* Keep inline math in the text flow. Only the display equation wrapper may scroll. */
+.fullcase math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math,serif;white-space:nowrap;overflow:visible}
 .fullcase .mathrow{display:flex;align-items:center;justify-content:center;gap:6px;margin:21px auto;break-inside:avoid}
 .fullcase .mathrow>div{flex:1;overflow-x:auto;padding:5px 0;text-align:center;min-width:0}
 .fullcase .mathrow math{font-size:1.14em;math-style:normal}
-.fullcase p math,.fullcase li math{max-width:100%;overflow-x:auto}
 .fullcase .handout a{margin:0;overflow-wrap:anywhere;max-width:100%}
 .fullcase .handout{gap:9px;margin:13px 0 25px}
 .fullcase .handout svg{flex:none}
@@ -392,3 +392,8 @@ header nav a[aria-current]:after,header nav a:hover:after{opacity:1}
 @media print{.diagram img{break-inside:avoid}}
 
 figcaption>small{display:block;text-align:left;font-weight:400}
+
+@media screen{
+ .article .scroll :is(th,td),#read .scroll :is(th,td),#netoutput :is(th,td){padding-block:1px;line-height:1.2}
+ .article .scroll :is(th,td) code{line-height:inherit}
+}
