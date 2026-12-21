@@ -160,8 +160,8 @@ article h3{font:650 19.5px/1.65 var(--sans);margin:31px 0 12px;color:#132f3b;scr
 article p{text-align:justify;line-break:strict}article p strong{font:600 .94em var(--sans)}.notation,.derive{margin:8px 0 20px}.notation p,.derive p{margin:9px 0 5px}.notation summary,.derive summary{font:500 14px/1.8 var(--sans);text-decoration:none}.notation p{font:15px/1.85 var(--txt);color:var(--soft)}
 .derive{border-inline-start:2px solid #b1cdd8;padding-left:18px}.derive summary{font-size:16px}.prompt{background:#f6f7f5;border-left:3px solid #a88452;margin:26px 0;padding:16px 22px}.prompt b{font:600 16px/1.8 var(--sans);color:#55422a}.prompt p{margin:5px 0 0;font-size:17px;line-height:1.9}
 .math,.eq{font-family:"Cambria Math","STIX Two Math","Liberation Serif",var(--serif);line-height:1.7}.eq{font-size:20px}.math{white-space:nowrap}sub{line-height:0;font-size:72%}figure{font-size:16px}figure small{font:14.5px/1.8 var(--txt);color:#303b40}figcaption{font-family:var(--sans);margin-bottom:5px}.scroll{scrollbar-width:thin}
-figure th,figure td{color:#000}#tab2 :is(td,th):nth-child(2),#tab3 :is(td,th):nth-child(2){text-align:center}
-:is(#tab7,#tab5) :is(td,th):nth-child(2),#tab9 :is(td,th):last-child,#tab8 :is(td,th){text-align:left}#tab9 :is(td,th):last-child{white-space:normal;padding-left:22px;min-width:17em}
+figure th,figure td{color:#000}
+#tab9 :is(td,th):last-child{white-space:normal;padding-left:22px;min-width:17em}
 #tab7 .se{display:block;font-size:.95em}#scores img{display:block;width:100%;min-width:590px;height:auto}
 #scores figcaption,.plot figcaption{margin:8px 0 0}#scores,.tbl,#lab,#redo,#profitplot,.prompt{scroll-margin-top:24px}#plot{display:block;width:100%;height:auto;max-width:650px;margin:0 auto;font:17px var(--sans)}
 .quick{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 20px}.quick button{color:var(--blue);border:1px solid #b5cbd3;background:#fff;border-radius:5px;padding:6px 10px;font-size:14px}.quick button:hover{border-color:var(--blue)}
@@ -352,7 +352,7 @@ header nav a[aria-current]:after,header nav a:hover:after{opacity:1}
 .fullcase .diagram.wide .scroll:after{content:"左右滑动查看全图 →"}
 .fullcase .textual td,.fullcase .textual th{white-space:normal;text-align:left;overflow-wrap:normal;min-width:6.3em}
 .fullcase .textual td:last-child{min-width:10em}
-.fullcase td,.fullcase th{vertical-align:middle;padding:7px 10px}
+.fullcase td,.fullcase th{vertical-align:top;padding:7px 10px}
 .fullcase th:first-child{padding-left:3px}
 .fullcase thead th{font-weight:600}
 .fullcase th code,.fullcase td code{white-space:nowrap;font-size:.9em}
@@ -488,3 +488,48 @@ figcaption>small{display:block;text-align:left;font-weight:400}
 }
 
 .article figure small{color:#404040;text-align:left;text-indent:0;font-weight:400}
+
+/* Case readings: table semantics, stable internal links, static lesson and print. */
+.article .scroll tr .text-col, #netoutput tr th:first-child {text-align:left}
+.article .scroll tr .value-col, #netoutput tr :not(:first-child) {text-align:right;font-variant-numeric:tabular-nums}
+.article .scroll tr :is(th,td) {vertical-align:top}
+.article figure,.article .eq,.article .mathrow,#first,#lab,#redo,#terra-ledger {scroll-margin-top:108px}
+.article :is(.eq,.mathrow) {position:relative}
+.permalink {color:inherit;text-decoration:none}
+.permalink:is(:hover,:focus-visible) {color:#054ebd;text-decoration:underline;text-underline-offset:4px}
+.article a.crossref {color:#054ebd;text-decoration:underline;text-decoration-color:#94b3e9;text-underline-offset:3px;white-space:nowrap}
+.article a.crossref:hover {color:#073577;text-decoration-color:currentColor}
+.article figure small a.crossref {color:inherit}
+.calc-link {position:absolute;right:0;top:0;transform:translateY(-90%);font:14px/1.25 var(--sans);color:#054ebd;opacity:0}
+.calc-link:after {content:"#";padding-inline:5px}
+:is(.mathrow,.eq):hover .calc-link,.calc-link:focus-visible {opacity:1}
+.article :is(figure,.mathrow,.eq):target {outline:2px solid #a7cbd1;outline-offset:5px}
+.mathrow>[tabindex]:focus-visible,.scroll:focus-visible {outline:2px solid #0655bf;outline-offset:1px}
+#ledger-reset {font:14px/1.65 var(--sans);color:#054ebd;text-decoration:underline;text-underline-offset:3px}
+.baseline {font:15px/1.8 var(--sans);color:#15365b;background:#edf5fc;padding:9px 12px;margin-bottom:12px;text-align:left}
+.notice {margin-top:12px;border-left:3px solid #036c76}
+.labs-ready .baseline,html:not(.labs-ready) :is(.seg,.quick,.print,.netinputs,.lab button,.lab input,.lab fieldset,.lab label[for="credit-threshold"]) {display:none!important}
+html:not(.labs-ready) .lab label:has(#credit-threshold) {display:none}
+@media screen and (max-width:700px) {
+ .article figure small {font-size:13.5px}
+}
+@media print {
+ .article :is(figure,.mathrow,.eq):target {outline:none}
+ .article a.crossref,.permalink {color:inherit!important;text-decoration:none!important}
+ .calc-link,.netinputs,.print,.lab button,.lab select,.lab fieldset,.lab label:has(#credit-threshold) {display:none!important}
+ .baseline {font-size:9pt}
+ .print-context {display:block;font-size:10pt;color:#111}
+}
+@media screen {.print-context {display:none}}
+
+.fullcase .mathrow .math-parts {display:flex;flex-wrap:wrap;align-items:center;justify-content:safe center;gap:.8em 2em}
+#terra-eq-flows .math-parts {column-gap:1em}
+.math-parts math {flex:none}
+@media screen and (max-width:600px) {
+ #credit-tab-04 .scroll th {white-space:nowrap}
+ #credit-tab-04 .scroll td:last-child {min-width:8.4em;white-space:normal;line-break:strict;text-wrap:pretty}
+ #trademarks-tab-03 .scroll th {text-wrap:balance}
+ #trademarks-tab-03 .unit {white-space:nowrap}
+ #trademarks-tab-03 .scroll td.value-col {min-width:0;white-space:nowrap}
+ .article .scroll .value-col {font-variant-numeric:tabular-nums}
+}

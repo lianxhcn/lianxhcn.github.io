@@ -34,6 +34,8 @@
     const targetSide = pane.querySelector(".side")
     if (targetSide) targetSide.scrollTop = 0
     if (dest && dest !== pane && pane.contains(dest)) {
+      for (let parent = dest.parentElement; parent; parent = parent.parentElement)
+        if (parent.tagName === "DETAILS") parent.open = true
       if (dest.tagName === "DETAILS") dest.open = true
       dest.scrollIntoView({ block: "start" })
     } else window.scrollTo(0, 0)
@@ -96,6 +98,7 @@
       Math.abs(x).toLocaleString("en-US", { maximumFractionDigits: 2 }),
     signed = (x) => (x < 0 ? "−" : x > 0 ? "+" : "") + num(x)
   function order(cancel) {
+    put("redo-print", "取消金额为 " + cancel + " 欧元")
     all("[data-cancel]").forEach((n) =>
       n.setAttribute("aria-pressed", +n.dataset.cancel === cancel)
     )
@@ -323,6 +326,8 @@ document
         )
       }
       if (page === "credit") {
+        const threshold = $("#credit-threshold")
+        $("#credit-print").textContent = "审批门槛为 " + threshold.selectedOptions[0].text
         const rows = [
           ["甲", 0.05, 8],
           ["乙", 0.1, 4],
@@ -351,6 +356,7 @@ document
             [8, 2, 0],
             [0, 4, 3],
           ]
+        $("#terra-print").textContent = "观察类别 " + (selected.map(i => names[i]).join("、") || "未选择")
         let hits = [],
           grid = "<span>从 / 到</span><b>A</b><b>B</b><b>C</b>"
         matrix.forEach((row, i) => {
@@ -556,11 +562,11 @@ document
       into = sum(col)
     const fmt = (v) => (v > 0 && v < 0.00005 ? "&lt;0.0001" : v.toFixed(4))
     by("netoutput").innerHTML =
-      '<figure class="tbl"><figcaption>' +
+      '<figure id="terra-tab-ledger" class="tbl"><figcaption id="ledger-caption"><a class="permalink" href="#terra-tab-ledger" title="定位到交易表">' +
       token +
       " 与 " +
       name +
-      ' 有关的转账 (十亿美元)</figcaption><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">对方类别</th><th scope="col">' +
+      ' 有关的转账 (十亿美元)</a></figcaption><div class="scroll" tabindex="0" role="region" aria-labelledby="ledger-caption"><table aria-labelledby="ledger-caption"><thead><tr><th scope="col">对方类别</th><th scope="col">' +
       name +
       ' 转出</th><th scope="col">' +
       name +
@@ -587,8 +593,23 @@ document
       fmt(row[idx]) +
       " 十亿美元。行、列按发起方和接收方确定。原表未出现的类别组合在此按零填入。</small></figure>"
   }
-  by("netname").value = "Anchor"
+  function restoreLedger() {
+    by("nettoken").value = "UST"
+    by("netname").value = "Anchor"
+    show()
+  }
+  by("ledger-reset").addEventListener("click", restoreLedger)
   for (const k of ["netname", "nettoken"])
     by(k).addEventListener("change", show)
-  show()
+  restoreLedger()
 })()
+
+
+// Progressive enhancement. Leave the precomputed lesson visible if initialization fails.
+document.documentElement.classList.add("labs-ready")
+window.dispatchEvent(new Event("resize"))
+if (location.hash) {
+  const target = document.getElementById(location.hash.slice(1))
+  if (target && !target.classList.contains("pane"))
+    target.scrollIntoView({ block: "start" })
+}
