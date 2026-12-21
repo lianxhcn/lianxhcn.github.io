@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>先买后付与电商盈利 · 《数据分析教程》</title><meta name="description" content="一家家具电商提供赊购后，多卖了多少？把未下单的顾客也算进来，再为商家核算一年的利润。"><link rel="stylesheet" href="./book.css"><script defer src="./lab.js"></script></head>
+<body><a class="skip" href="#main">跳至正文</a><header><div class="wrap nav"><a class="brand" href="./index.html"><svg aria-hidden="true" viewBox="0 0 42 42" width="37" height="37" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"><path d="M3 8c7-1 12 1 18 5 6-4 11-6 18-5v24c-7-1-12 1-18 5-6-4-11-6-18-5ZM21 13v24"/><path d="M9 16v10m6-7v9m12-8v8m6-13v11"/></svg><b>数据分析教程</b><small>DATA CASES</small></a><nav aria-label="站点导航"><a href="./index.html#cases">案例目录</a><a href="./index.html#map">按章选用</a><a href="./index.html#about">关于案例库</a></nav></div></header>
+<main id="main">
+<div class="article blue" data-case="bnpl"><div class="wrap"><div class="crumb"><a href="index.html#cases">案例目录</a>　/　案例 01　/　电商经营</div>
+
+<div class="mast"><div><div class="eyebrow">BNPL　 /　数据整合 · 实验比较</div><h1>先买后付与电商盈利</h1>
+<p>从订单到顾客　·　第 9、11–12、14–15、25 章</p></div><svg class="art" viewBox="0 0 280 150" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><defs><pattern id="h0" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><path d="M1 0v6" opacity=".5" stroke-width="1.3"/></pattern></defs><path d="M23 134h232" opacity=".28" stroke-width="1.2"/><path d="M69 98V60q0-9 11-9h49q10 0 10 10v38" fill="url(#h0)"/><rect x="68" y="88" width="72" height="17" rx="4" fill="white"/><path d="M65 118v13m64-13v13M59 81v26q0 9 10 9h66q12 0 12-10V81M54 80h15m68 0h15" stroke-width="4"/><g transform="translate(153 21) rotate(9 31 43)"><path d="M0 0h65v92l-8-5-8 5-8-5-8 5-8-5-8 5-9-5-8 5Z" fill="white"/><path d="M12 16h28m-28 9h42M12 37h21m10 0h10M12 46h21m10 0h10M12 60h41m-16 10h16"/></g><path d="M43 33v15m-7-8h14M237 80v12m-6-6h12"/></svg></div>
+
+<div class="reader"><aside><div class="side"><small>本篇目录</small><a href="#choice">两张书桌，多卖了几张？</a><a href="#orders">从五笔订单找回六位顾客</a><a href="#experiment">从组间差异到实验估计</a><a href="#lab">保留这项服务划算吗？</a><a href="#tasks">课堂练习</a><a href="#materials">数据与程序</a><a href="#sources">数据与文献</a><button class="print" type="button">打印讲义 / 保存 PDF</button></div></aside>
+<article>
+<div class="articleinfo"><span>学生阅读版　·　教学初稿</span><span>2026.12.21</span></div>
+<section id="choice"><h2><span>01</span>两张书桌，多卖了几张？</h2>
+<p>一家德国电商在自营网站销售家具。顾客原来可以用银行卡或 PayPal 付款。2015 年 6 月，网站增加了<strong>先买后付</strong> (Buy Now, Pay Later，简称 BNPL)。商家自行提供信用。申请通过的顾客可以先验货，在收货后 14 天内一次付清货款，按期付款无须支付利息。</p>
+<p>假设两位顾客今天各赊购一张 500 欧元的书桌。客户 A 刚搬家，十天以后才领工资。如果必须当场付款，他这周就买不成。客户 B 手头宽裕，想先看看实物。即使不能赊购，她今天也会刷卡买下书桌。</p>
+<p>商家的赊销额是 1,000 欧元，本周却只多卖了 500 欧元。客户 B 换了一种付款方式，商家仍然要垫付这笔货款。若客户 A 领到工资后也会回来买，全年新增的销售额还可能比本周的增量更小。</p>
+<p>真实订单只记录顾客在现有付款条件下的选择。要估计开放申请带来了多少销售，得找到面对不同付款条件的可比顾客。即使找到了两组人，在计算人均购买额之前还有一道难题。没有下单的人在哪里？</p></section>
+<section id="orders"><h2><span>02</span>从五笔订单找回六位顾客</h2>
+<p>假设甲、乙、丙、丁、戊、己六人都进入过结账页。从每人第一次进入时起跟踪一周，先只看订单系统。每行是一笔订单，扣除已取消的部分，暂不考虑退货。</p>
+<figure><figcaption>表 1　观察期内的订单记录 (欧元)</figcaption><div class="scroll" tabindex="0" role="region" aria-label="表 1　观察期内的订单记录 (欧元)"><table><thead>
+<tr><th scope="col">订单号</th><th scope="col">顾客</th><th scope="col">下单金额</th><th scope="col">取消金额</th><th scope="col">有效金额</th></tr></thead><tbody>
+<tr><th scope="row">01</th><td>甲</td><td>60</td><td>0</td><td>60</td></tr>
+<tr><th scope="row">02</th><td>甲</td><td>40</td><td>0</td><td>40</td></tr>
+<tr><th scope="row">03</th><td>丙</td><td>80</td><td>80</td><td>0</td></tr>
+<tr><th scope="row">04</th><td>丁</td><td>90</td><td>10</td><td>80</td></tr>
+<tr><th scope="row">05</th><td>戊</td><td>40</td><td>0</td><td>40</td></tr></tbody></table></div><small>课堂构造数据。订单号识别一笔订单，顾客编号用于和结账名单匹配。</small></figure>
+<p>甲下了两单。按人汇总后，表 1 中只有四个人，购买额合计 220 欧元。丙取消了整笔订单，最终成交的只有三人。于是，下过单的人中有 75% 成交。</p>
+<p>商家关心进入结账页后有多少人留下来购买。把上述结果并入结账名单，乙、己也有了位置。只有确认一周的记录齐全、两个系统的编号一致，才能把他们的购买额记为零。把这两人也计入分母，成交率为 3/6，即 50%。两次合计都是 220 欧元，只查销售总额发现不了漏掉的人。</p>
+<figure><figcaption>表 2　按结账时能否申请 BNPL 分组</figcaption><div class="scroll" tabindex="0" role="region" aria-label="表 2　按结账时能否申请 BNPL 分组"><table><thead>
+<tr><th scope="col">组别</th><th scope="col">三人的购买额 (欧元)</th><th scope="col">成交率</th><th scope="col">成交者人均</th><th scope="col">结账者人均</th></tr></thead><tbody>
+<tr><th scope="row">禁用</th><td>甲 100，乙 0，丙 0</td><td>1/3</td><td>100</td><td>33.33</td></tr>
+<tr><th scope="row">允许</th><td>丁 80，戊 40，己 0</td><td>2/3</td><td>60</td><td>40.00</td></tr></tbody></table></div><small>教材算例。最后两列均为欧元。成交指一周内扣除取消金额后购买额为正。</small></figure>
+<p>只看成交者，允许组人均少买 40 欧元。按所有结账顾客算，允许组反而人均多买约 6.67 欧元。前一个比较漏掉了一个事实，允许组有更高比例的人完成购买。要估计面对同样多的结账顾客能增加多少销售，应看最后一列。</p></section>
+<section id="experiment"><h2><span>03</span>从组间差异到实验估计</h2>
+<p>现实中，打算一次买齐全套家具的顾客可能更愿意赊购。即使赊购没有改变购买计划，他们也会比买一把椅子的顾客花得多。因此，Berg 等 (2025，附录 B) 利用商家在 2022 年两段时间内开展的结账实验，按网站提供的选项分组。</p>
+<p>网站根据顾客编号中指定的两位数字禁用某一种付款方式。同一账号多次进入时，分组保持不变。这里比较选项完整和禁用 BNPL 的顾客，排除禁用 PayPal 的组。申请被拒后改用银行卡的人仍有过申请机会，应留在允许组。</p>
+<p>令 <i>Z</i> 为分组虚拟变量，允许申请记为 1，禁用记为 0。用一周购买额 <i>Y</i> 对组别作带截距的简单回归。</p><div class="eq"><span>Y<sub>i</sub> = α + τ Z<sub>i</sub> + ε<sub>i</sub></span> <small>(1)</small></div>
+<p>禁用组的拟合值为 α 的估计值，允许组的拟合值在此基础上加上 τ 的估计值。两组拟合值分别等于各自的样本均值，所以 τ 的估计值就是允许组均值减去禁用组均值。</p>
+<figure><figcaption>表 3　允许申请与禁用申请的差异</figcaption><div class="scroll" tabindex="0" role="region" aria-label="表 3　允许申请与禁用申请的差异"><table><thead>
+<tr><th scope="col">研究对象与指标</th><th scope="col">人数</th><th scope="col">估计差异</th><th scope="col">稳健标准误</th></tr></thead><tbody>
+<tr><th scope="row">全部结账顾客，成交标记</th><td>75,072</td><td>0.091</td><td>0.015</td></tr>
+<tr><th scope="row">成交顾客，购买额</th><td>60,036</td><td>24.530</td><td>12.942</td></tr>
+<tr><th scope="row">全部结账顾客，购买额</th><td>75,072</td><td>47.156</td><td>10.286</td></tr></tbody></table></div><small>Berg 等 (2025)，表 3 第 (1) 列。第一行按 0、1 编码，后两行单位为欧元。</small></figure>
+<p>第一行表明允许组成交率高出 9.1 个百分点。第二行只保留一周内成交的顾客，开放申请可能改变这一群体的构成。第三行保留了未成交者，估计一周人均多卖 47.156 欧元。按正态近似，95% 置信区间约为 27.00 至 67.32 欧元。</p>
+<p>把第三行解释为开放申请的平均影响，需要分组与原有购买计划无关，两组受到可比的跟踪，且各人的分组不影响其他人的购买。可以先查两组看到选项前的购物车金额和进入时段是否相似。</p>
+<p>公开的 <code>data.dta</code> 是作者扰动后的顾客数据。78,862 行中有 75,076 人可归入上述两组，沿用含控制变量回归的完整样本后余 75,072 人。先按完整文件的第 1 和第 99 百分位数缩尾，再取这批人，项目重算的均值差约为 269.2749 − 222.5151 ≈ 46.76 欧元 (按未舍入值计算)。公开文件没有逐笔订单，不能据此还原表 1。</p></section>
+<section id="lab"><h2><span>04</span>保留这项服务划算吗？</h2>
+<p>按论文附表 A.2 的 75,076 人计算，相对禁用组，允许组人均购买额约高 21.2%。作者的利润工作簿把增幅取整为 21%。每 100 欧元原有销售中，另有 39 欧元估计会转用赊购。假设新增部分也都通过赊购结算，商家要为 60 欧元垫资。</p>
+<p>赊销成本率为 2.057%，包括最终信用损失 1.167% 和资金成本 0.890%。原有销售改用赊购后，省下了约 0.900% 的其他支付手续费。商品贡献率指扣除采购和履约成本、尚未扣收款费用的比例。</p>
+<p>以下年度预算为教学假设。若取消服务，某品类年销售额为 100 万欧元。暂把一周的增幅外推到全年，则新增销售为 21 万欧元，转用金额为 39 万欧元。停办时能省下的维护费才是保留该服务的额外支出。</p>
+<div class="lab">
+<div class="labtop"><b>年度利润测算</b><button type="button" data-reset>恢复初值</button></div><label for="margin">商品贡献率 <b><output for="margin">20</output> %</b></label><input type="range" min="0" max="30" step="0.1" value="20" id="margin"><label for="fee">停办可省的年维护费 <b><output for="fee">2000</output> 欧元</b></label><input type="range" min="0" max="5000" step="100" value="2000" id="fee"><div class="feedback" aria-live="polite"></div></div>
+<p>将商品贡献率调到 5%，再把可节省的维护费从 2,000 欧元调到零。若其他品类还在使用同一个系统，哪项合同条款决定了应该采用哪一种情景？</p></section>
+<section id="tasks"><h2>课堂练习</h2><ol><li>假设丙只取消了 20 欧元。先预测表 2 最后两列的组间差额会如何变化，再重算。</li><li>结账系统正常运行，订单系统却中断两小时。列出两项可供交叉核对的记录，说明哪些空值暂时不能填零。</li><li>给品类经理写一页建议。说明采用表 3 哪一行、盈亏平衡的商品贡献率，以及如何检查顾客是否仅仅提前了购买。</li></ol></section>
+<section id="materials"><h2>数据与程序</h2>
+<p>订单文件每行一笔，名单文件每人一行。程序按编号汇总净额，保留名单中所有人，再核对人数和销售总额。下列两份小表均为教学构造数据。</p>
+<div class="links"><a href="bnpl-orders.csv" download><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>五笔订单 · CSV</a><a href="bnpl-customers.csv" download><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>结账名单 · CSV</a><a href="bnpl.py" download><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>复算程序 · Python</a></div><p class="hint">将本节文件保存在同一目录，用 Python 3 运行 <code>python bnpl.py</code>。无需安装第三方包。网页实验也可直接使用。</p></section>
+
+<section id="sources"><h2>数据与文献</h2><p class="citation">Berg, T., Burg, V., Keil, J., &amp; Puri, M. (2025). The economics of “Buy Now, Pay Later”: A merchant’s perspective. <i>Journal of Financial Economics</i>, 171, 104093. 实验见附录 B，成本与预算见表 6–7 及作者工作簿 <code>Table07.xlsx</code>。</p>
+<div class="refs"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jfineco.2025.104093">期刊论文 ↗</a><a target="_blank" rel="noopener" href="https://www.nber.org/papers/w33152">NBER 工作论文 ↗</a><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.15114187">作者复现资料 ↗</a></div></section>
+<div class="turn"><a href="terra.html">← Terra 的交易网络</a><a href="payt.html">垃圾按量收费与居民响应 →</a></div></article></div></div></div></main>
+<footer><div class="wrap"><span>数据分析案例库　 /　《数据分析教程》配套资源</span><a href="#main">回到顶部 ↑</a></div></footer></body></html>

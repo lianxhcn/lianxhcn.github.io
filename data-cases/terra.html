@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Terra 的交易网络 · 《数据分析教程》</title><meta name="description" content="同样一笔转账，既算在发起方，也算在收款方。如何衡量两种代币的交易对同一借贷协议的依赖？"><link rel="stylesheet" href="./book.css"><script defer src="./lab.js"></script></head>
+<body><a class="skip" href="#main">跳至正文</a><header><div class="wrap nav"><a class="brand" href="./index.html"><svg aria-hidden="true" viewBox="0 0 42 42" width="37" height="37" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"><path d="M3 8c7-1 12 1 18 5 6-4 11-6 18-5v24c-7-1-12 1-18 5-6-4-11-6-18-5ZM21 13v24"/><path d="M9 16v10m6-7v9m12-8v8m6-13v11"/></svg><b>数据分析教程</b><small>DATA CASES</small></a><nav aria-label="站点导航"><a href="./index.html#cases">案例目录</a><a href="./index.html#map">按章选用</a><a href="./index.html#about">关于案例库</a></nav></div></header>
+<main id="main">
+<div class="article slate" data-case="terra"><div class="wrap"><div class="crumb"><a href="index.html#cases">案例目录</a>　/　案例 05　/　金融网络</div>
+
+<div class="mast"><div><div class="eyebrow">LMS2026-A　 /　网络分析 · 可视化</div><h1>Terra 的交易网络</h1>
+<p>从转账记录到网络结构　·　第 12–13、24 章</p></div><svg class="art" viewBox="0 0 280 150" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><defs><pattern id="h4" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><path d="M1 0v6" opacity=".5" stroke-width="1.3"/></pattern></defs><path d="M23 134h232" opacity=".28" stroke-width="1.2"/><path d="m52 72 53-43 94 11 32 49-85 35-70-6Z" stroke-dasharray="4 5"/><path d="m52 72 81 4 66-36m-94-11 28 47-57 42m57-42 13 48m-13-48 98 13" stroke-width="3"/><path d="m146 124 53-84m-94-11 41 95M52 72l94 52"/><g fill="white"><circle cx="52" cy="72" r="10"/><circle cx="105" cy="29" r="12"/><circle cx="199" cy="40" r="14"/><circle cx="76" cy="118" r="8"/><circle cx="231" cy="89" r="9"/><circle cx="146" cy="124" r="10"/><circle cx="133" cy="76" r="23"/></g><circle cx="133" cy="76" r="16" fill="url(#h4)"/><path d="M122 15q27-14 56 1m-4-6 5 6-9 3M58 36q-25 7-30 35m-4-7 4 8 7-6"/></svg></div>
+
+<div class="reader"><aside><div class="side"><small>本篇目录</small><a href="#anchor">交易集中在哪里？</a><a href="#matrix">把转账记录排成一张矩阵</a><a href="#lab">让一笔转账只出现一次</a><a href="#study">回到危机前的 Terra</a><a href="#limits">一张网络图能告诉我们什么？</a><a href="#tasks">课堂练习</a><a href="#materials">数据与程序</a><a href="#sources">数据与文献</a><button class="print" type="button">打印讲义 / 保存 PDF</button></div></aside>
+<article>
+<div class="articleinfo"><span>学生阅读版　·　教学初稿</span><span>2026.12.21</span></div>
+<section id="anchor"><h2><span>01</span>交易集中在哪里？</h2>
+<p>2022 年 5 月，Terra 系统中的算法稳定币 UST 大幅偏离原先试图维持的 1 美元价格，与它相关的代币 LUNA 也随之崩溃。若要了解危机前这个系统怎样运转，可以先比较两种代币的用途。人们转移这两种代币时，资金经常流经相同的金融服务吗？</p>
+<p>UST 的设计目标是保持币值稳定。LUNA 是系统的原生代币，参与 UST 的兑换机制。系统里的借贷协议 Anchor 允许用户存入 UST 获得利息，也允许用户抵押资产借入 UST。此外，中心化交易所 (CEX) 与去中心化交易所 (DEX) 都提供代币交易服务。</p>
+<p>只知道某段时间内转了多少钱，无法判断有多少交易与 Anchor 有关。必须保留每笔转账的发起方、接收方及金额。若把发起方和接收方互换，金额即使相同，意思也变了。</p></section>
+<section id="matrix"><h2><span>02</span>把转账记录排成一张矩阵</h2>
+<p>先把地址归成三类。A 代表其他地址，B 代表借贷协议，C 代表交易所。假设观察期内 A 向 B 转了 12 个金额单位，B 向 A 转了 8 个单位。若只记两者之差 4，就看不出两个方向合计转了 20。</p>
+<p>保留两个方向，用行表示发起方、列表示接收方，每个格子填这一对类别之间的转账总额，便得到有向加权邻接矩阵。它既是一张可直接加总的表，也是画网络图的依据。</p>
+<figure><figcaption>表 1　三类地址之间的转账金额</figcaption><div class="scroll" tabindex="0" role="region" aria-label="表 1　三类地址之间的转账金额"><table><thead>
+<tr><th scope="col">发起方 → 接收方</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">流出合计</th></tr></thead><tbody>
+<tr><th scope="row">A</th><td>5</td><td>12</td><td>6</td><td>23</td></tr>
+<tr><th scope="row">B</th><td>8</td><td>2</td><td>0</td><td>10</td></tr>
+<tr><th scope="row">C</th><td>0</td><td>4</td><td>3</td><td>7</td></tr>
+<tr><th scope="row">流入合计</th><td>13</td><td>18</td><td>9</td><td>40</td></tr></tbody></table></div><small>课堂构造数据，使用统一的假设金额单位。表中三个类别只是教学示意。</small></figure>
+<p>B 的流入是 18，流出是 10。把它们相加，B 到 B 的 2 在行和列中各出现一次。类别内部的转账在网络中叫自环。两端地址可以不同，只要归在同一类就形成自环。</p><div class="eq"><span>关联金额 = 流入金额 + 流出金额 − 类别内交易额</span> <small>(1)</small></div>
+<p>因此，B 参与的交易金额为 18 + 10 − 2 = 26，占全网 40 的 65%。同理，A 和 C 分别涉及 31 和 13。三个数合计 70，超过全网总额，因为每笔跨类交易会同时与两个类别关联。</p></section>
+<section id="lab"><h2><span>03</span>让一笔转账只出现一次</h2>
+<p>若要问“B 或 C 涉及多少交易”，应把任一端属于 B 或 C 的格子选出来，每格只计一次。C 到 B 的 4 同时出现在两个类别的关联金额里。两项相加后要扣掉重复的部分。</p>
+<div class="lab">
+<div class="labtop"><b>选择要观察的地址类别</b><button type="button" data-reset>恢复初值</button></div><fieldset><legend>选中任一端属于下列类别的交易</legend><label><input type="checkbox" value="0"> A　其他地址</label><label><input type="checkbox" value="1" checked> B　借贷协议</label><label><input type="checkbox" value="2"> C　交易所</label></fieldset><div class="matrix" aria-label="行是发起方，列是接收方"></div><div class="feedback" aria-live="polite"></div></div>
+<p>再把 A 也选上。此时联合覆盖率应为 100%。若结果大于 100%，可以从对角线和两个已选类别之间的转账开始逐笔检查。</p></section>
+<section id="study"><h2><span>04</span>回到危机前的 Terra</h2>
+<p>Liu、Makarov 与 Schoar (2026，第 2.2 节) 考察 2021 年 9 月 30 日至 2022 年 5 月 6 日的交易。研究者先在地址层面处理同一时刻、同一代币的机械性往返转账，再按代币、发起类别和接收类别汇总。每种代币都有八类地址，包括 Anchor、两类交易所、跨链桥和其他地址等。</p>
+<p>复现文件 <code>volume_by_group_token.csv</code> 的每行记录代币、发起类别、接收类别和期间累计美元金额。全文件 747 行，涉及 51 种代币。先按前三个字段对金额求和，再单独取出 UST 和 LUNA，分别形成 64 和 58 个有记录的类别组合。未记录的格子按零计入本表，无法据此推断链上从未发生过此类交易。</p>
+<figure><figcaption>表 2　两种代币的交易规模 (十亿美元)</figcaption><div class="scroll" tabindex="0" role="region" aria-label="表 2　两种代币的交易规模 (十亿美元)"><table><thead>
+<tr><th scope="col">指标</th><th scope="col">UST</th><th scope="col">LUNA</th></tr></thead><tbody>
+<tr><th scope="row">全部交易</th><td>379.2255</td><td>216.0359</td></tr>
+<tr><th scope="row">同类交易</th><td>48.9856</td><td>71.3192</td></tr>
+<tr><th scope="row">Anchor 关联交易</th><td>175.7368</td><td>11.0534</td></tr></tbody></table></div><small>项目据作者复现资料 V4 的网络文件汇总。分母取各自的全量交易总额，含同类交易。</small></figure>
+<figure class="plot"><div class="plotrow"><span>UST</span><div><i style="width:46.34%"></i></div><b>46.34%</b></div><div class="plotrow"><span>LUNA</span><div><i style="width:5.12%"></i></div><b>5.12%</b></div><figcaption>图 1　各自网络中与 Anchor 相关的金额占比</figcaption><small>据表 2 同口径计算，条形全长为 100%。同一笔交易即使两端都属于 Anchor，也只计一次。</small></figure>
+<p>图 1 表明，UST 交易与 Anchor 的联系更紧密。改看至少有一端属于 CEX 或 DEX 的比例，UST 约为 25.67%，LUNA 约为 46.40%。对同一批交易，换一个关心的节点集合，看到的网络结构就不同。</p></section>
+<section id="limits"><h2><span>05</span>一张网络图能告诉我们什么？</h2>
+<p>一笔钱可以在观察期内反复进出协议。交易金额是流量，把它除以全部交易额，不能得到存款余额的占比。把图中的小额边隐藏，也只改变画面。除非研究对象改成筛选后的子网络，否则计算全网份额时仍要保留所有边。</p>
+<p>汇总文件没有逐笔时间和钱包编号。即使 Anchor 与 UST 的交易关系很密切，也看不出危机时谁先撤出、谁随后跟进。要研究这种先后关系，至少要补充更细的时间记录，并能追踪同一地址的连续动作。要解释危机的成因，还要研究同期发生的其他冲击。</p></section>
+<section id="tasks"><h2>课堂练习</h2><ol><li>核对表 1 的行和与列和，解释为什么沿任一方向加总都得到 40。</li><li>若画图时只显示金额至少为 5 的跨类别交易，保留了几条边？占全部跨类别交易金额的多少？</li><li>为一位读者改写“近一半 UST 存在 Anchor”这句话。交代观察期、分母和指标能说明的内容。</li></ol></section>
+<section id="materials"><h2>数据与程序</h2>
+<p>下载文件仅含表 1 的九个教学格子。程序按发起方和接收方求和，核对自环与联合覆盖率。原研究网络仅展示汇总分析，不提供真实交易文件。</p>
+<div class="links"><a href="terra.csv" download><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>三类地址的转账 · CSV</a><a href="terra.py" download><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>复算程序 · Python</a></div><p class="hint">将本节文件保存在同一目录，用 Python 3 运行 <code>python terra.py</code>。无需安装第三方包。网页实验也可直接使用。</p></section>
+
+<section id="sources"><h2>数据与文献</h2><p class="citation">Liu, J., Makarov, I., &amp; Schoar, A. (2026). Anatomy of a run: The Terra Luna crash. <i>Journal of Financial Economics</i>, 184, 104359. 交易网络见第 2.2 节、图 4 与附录表 IA.1。网络汇总据作者 V4 的 <code>data/network/volume_by_group_token.csv</code> 计算，原数据集标明 CC BY 4.0，另需留意上游供应商的条件。</p>
+<div class="refs"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jfineco.2026.104359">期刊论文 ↗</a><a target="_blank" rel="noopener" href="https://doi.org/10.17632/j5d8n7hzdy.4">复现资料 V4 ↗</a><a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">许可说明 ↗</a></div></section>
+<div class="turn"><a href="credit.html">← 没有信用评分，信用卡该发给谁？</a><a href="bnpl.html">先买后付与电商盈利 →</a></div></article></div></div></div></main>
+<footer><div class="wrap"><span>数据分析案例库　 /　《数据分析教程》配套资源</span><a href="#main">回到顶部 ↑</a></div></footer></body></html>

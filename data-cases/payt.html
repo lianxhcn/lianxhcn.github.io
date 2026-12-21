@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>垃圾按量收费与居民响应 · 《数据分析教程》</title><meta name="description" content="收运车看见的垃圾桶少了，居民丢掉的垃圾也会按同样的比例减少吗？跟着调查员到路边称重。"><link rel="stylesheet" href="./book.css"><script defer src="./lab.js"></script></head>
+<body><a class="skip" href="#main">跳至正文</a><header><div class="wrap nav"><a class="brand" href="./index.html"><svg aria-hidden="true" viewBox="0 0 42 42" width="37" height="37" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"><path d="M3 8c7-1 12 1 18 5 6-4 11-6 18-5v24c-7-1-12 1-18 5-6-4-11-6-18-5ZM21 13v24"/><path d="M9 16v10m6-7v9m12-8v8m6-13v11"/></svg><b>数据分析教程</b><small>DATA CASES</small></a><nav aria-label="站点导航"><a href="./index.html#cases">案例目录</a><a href="./index.html#map">按章选用</a><a href="./index.html#about">关于案例库</a></nav></div></header>
+<main id="main">
+<div class="article green" data-case="payt"><div class="wrap"><div class="crumb"><a href="index.html#cases">案例目录</a>　/　案例 02　/　公共政策</div>
+
+<div class="mast"><div><div class="eyebrow">FK1996　 /　配对调查 · 政策评估</div><h1>垃圾按量收费与居民响应</h1>
+<p>从调查到政策评价　·　第 7–9、13、15 章</p></div><svg class="art" viewBox="0 0 280 150" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><defs><pattern id="h1" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><path d="M1 0v6" opacity=".5" stroke-width="1.3"/></pattern></defs><path d="M23 134h232" opacity=".28" stroke-width="1.2"/><path d="m53 52 7 68h59l7-68" fill="url(#h1)"/><path d="M49 43h81v10H49zM74 43v-9h31v9" fill="white"/><path d="m72 67 3 37m14-37v37m18-37-3 37" stroke-width="4"/><circle cx="65" cy="124" r="6" fill="white"/><circle cx="114" cy="124" r="6" fill="white"/><path d="M137 124h97l-6-47h-84Z" fill="white"/><path d="M156 75V54l-9-14h77l-8 14v21M153 55h67"/><circle cx="186" cy="98" r="18"/><path d="M186 83v4m-14 10h4m22 0h3m-15 1 9-8" stroke-width="3"/><path d="M169 39q-1-14 15-19 1 12-8 17m5 1q7-15 26-12-11 15-20 13"/></svg></div>
+
+<div class="reader"><aside><div class="side"><small>本篇目录</small><a href="#price">居民为哪一桶垃圾付费？</a><a href="#survey">出发前先设计一张调查表</a><a href="#evidence">同一批家庭，三种变化</a><a href="#comparison">如果没有改革，9 月会怎样？</a><a href="#lab">垃圾减量会节省多少经费？</a><a href="#tasks">课堂练习</a><a href="#materials">数据与程序</a><a href="#sources">数据与文献</a><button class="print" type="button">打印讲义 / 保存 PDF</button></div></aside>
+<article>
+<div class="articleinfo"><span>学生阅读版　·　教学初稿</span><span>2026.12.21</span></div>
+<section id="price"><h2><span>01</span>居民为哪一桶垃圾付费？</h2>
+<p>1992 年春，美国弗吉尼亚州夏洛茨维尔市即将改变垃圾清运的收费办法。原先由房产税收入支付清运费。居民本周多放一袋普通垃圾到路边，并不用为这一袋额外付费。</p>
+<p>从 7 月 1 日起，居民要预先购买标签，贴在交运的普通垃圾桶或袋上。32 加仑 (约 121 升) 收 0.80 美元，16 加仑收 0.40 美元。报纸、玻璃瓶等合规回收物仍可免费交运，回收服务在改革前就已提供。</p>
+<p>假设一家人每周把两袋普通垃圾放到路边。把纸盒压扁塞进一袋，或者把旧报纸移到回收箱，都可能省下一张标签。清运人员只数标签，能分辨这户人家做了哪一件事吗？</p></section>
+<section id="survey"><h2><span>02</span>出发前先设计一张调查表</h2>
+<p>要分辨这两种做法，调查员得在清运车到来前同时记录容积、普通垃圾重量和回收物重量，并用固定编号把各次观测连起来。可先在下面这份教学记录中试算。每户常住两人，只有两个观测周，普通垃圾均用标准桶，两周都完成了称量。</p>
+<figure><figcaption>表 1　两户人家的路边记录</figcaption><div class="scroll" tabindex="0" role="region" aria-label="表 1　两户人家的路边记录"><table><thead>
+<tr><th scope="col">家庭</th><th scope="col">时期</th><th scope="col">标准桶数</th><th scope="col">普通垃圾 (磅)</th><th scope="col">回收物 (磅)</th></tr></thead><tbody>
+<tr><th scope="row">甲</th><td>收费前</td><td>2</td><td>36</td><td>4</td></tr>
+<tr><th scope="row">甲</th><td>收费后</td><td>1</td><td>36</td><td>4</td></tr>
+<tr><th scope="row">乙</th><td>收费前</td><td>2</td><td>36</td><td>4</td></tr>
+<tr><th scope="row">乙</th><td>收费后</td><td>1</td><td>26</td><td>14</td></tr></tbody></table></div><small>教学构造数据。每行是同一户在一个收运周的合计量，每磅约为 0.454 千克。</small></figure>
+<p>甲户和乙户的桶数都减半了。甲户普通垃圾的重量没变，平均每桶从 18 磅变成 36 磅。乙户普通垃圾少了 10 磅，回收物正好多了 10 磅。两户交出的总重量都没变。对乙户来说，这些数字与转向回收的解释相符。若要确认具体转移了哪些物品，还要抽查成分。</p>
+<p>真正的调查中，有人隔周才投放一次。确认某周没有投放，路边收运量可记为零。若调查员晚到、清运车已开走，该周的重量就无法确定。遇到大雨，还要单独标记重量是否可靠。把这三种情形都填零，会怎样影响均值？</p></section>
+<section id="evidence"><h2><span>03</span>同一批家庭，三种变化</h2>
+<p>Fullerton 与 Kinnaman (1996，第 973–976 页) 在改革前后的春末和 9 月跟踪同一批家庭，避开了改革刚实施的暑期。研究者不计庭院垃圾，剔除了两个雨天受影响的重量观测。400 户受邀，97 户同意参加，75 户资料完整，共 208 人。公寓中多户共用垃圾箱，大学附近租户流动频繁，调查选点时避开了这些情形。</p>
+<figure><figcaption>表 2　家庭调查中的人均周变化</figcaption><div class="scroll" tabindex="0" role="region" aria-label="表 2　家庭调查中的人均周变化"><table><thead>
+<tr><th scope="col">指标</th><th scope="col">改革后相对改革前</th></tr></thead><tbody>
+<tr><th scope="row">普通垃圾标准桶数</th><td>约减少 37%</td></tr>
+<tr><th scope="row">普通垃圾重量</th><td>约减少 14%</td></tr>
+<tr><th scope="row">回收物重量</th><td>约增加 16%</td></tr></tbody></table></div><small>据 Fullerton 与 Kinnaman (1996)，表 2 及作者工作论文。各行以该项改革前均值为基数，取整展示。</small></figure>
+<p>普通垃圾的桶数降得比重量快，与压实垃圾的解释相符。回收物也增加了。这里不能把 16% 与 14% 直接相减，两项原有的重量相差很大。要做物料核对，应先把两项都换成每人每周多少磅。</p>
+<p>估计家庭平均变化时，先在每户内求出两个时期的人均周重量，再用后期减去前期。给每户相同权重，得到的是家庭层面平均差。若要让每个居民权重相同，家庭人数就不能略去。再把调查结果推向全市，还要看哪些家庭没有参加。</p></section>
+<section id="comparison"><h2><span>04</span>如果没有改革，9 月会怎样？</h2>
+<p>追踪原来的家庭，避免了前后换一批人。但春末和初秋的生活习惯可能不同。如果所有人都因季节变化而少扔垃圾，直接用前后差就会高估收费的作用。</p>
+<p>假设本市人均周重量从 10 磅降至 8 磅，未收费的邻市同期从 8 磅降至 7 磅。若两地在不改革时会有相同的平均变化，且没有跨城倾倒等相互影响，本市不改革时应降至 9 磅。用本市的实际变化扣掉邻市的变化，得到双重差分估计值。</p><div class="eq"><span>(8 − 10) − (7 − 8) = −1　磅 / 人 / 周</span></div>
+<p>这是另设的比较练习。要把邻市作为可信的参照，应核查两地以往同一季节的趋势、覆盖的住宅类型和垃圾分类规则。表 2 的 14% 仍是家庭调查中的前后变化。</p></section>
+<section id="lab"><h2><span>05</span>垃圾减量会节省多少经费？</h2>
+<p>假设一座有 4 万居民的城市准备实行同样的政策。合同列出的平均成本为每公吨 100 美元，其中少运一公吨能少付运输费 10 美元、处置费 30 美元。车辆年租和基本工资短期不变。每多回收一公吨，扣除材料收入后需多付 30 美元，另有每年 6 万美元的收费管理支出。</p>
+<p>假设人均周变化持续 52 周。把普通垃圾减量乘以 40,000 人和 52 周，再乘 0.45359237 并除以 1,000，得到全年少运的公吨数。预算节支按每公吨 40 美元计算，最后扣除回收增支和管理费。</p>
+<div class="lab">
+<div class="labtop"><b>假想城市的年度净节支</b><button type="button" data-reset>恢复初值</button></div><label for="cut">普通垃圾减量 <b><output for="cut">1.53</output> 磅 / 人 / 周</b></label><input type="range" min="0" max="3.5" step="0.01" value="1.53" id="cut"><label for="recycle">回收增量 <b><output for="recycle">0.58</output> 磅 / 人 / 周</b></label><input type="range" min="0" max="1.5" step="0.01" value="0.58" id="recycle"><div class="feedback" aria-live="polite"></div></div>
+<p>初值是供预算演练使用的近似情景。若可另行取消一项每年净省 2 万美元的合同，结论会怎样变化？若不推行收费也能取消这份合同，这笔节省应归到哪项决策？</p></section>
+<section id="tasks"><h2>课堂练习</h2><ol><li>给调查员设计一张现场记录表。区分没有投放、车辆已经开走和雨天无法称重三种情况。</li><li>分别用桶数、普通垃圾重量和两类物品合计重量评价表 1 中的改革。解释为什么三个答案不同。</li><li>给市政府写三句话。说明一项观察到的变化、一项暂时不能确认的解释，以及一项可能改变预算判断的证据。</li></ol></section>
+<section id="materials"><h2>数据与程序</h2>
+<p>仅提供表 1 的两户教学记录，未收录论文中的家庭微观数据。程序用家庭编号配对，计算两期每人每周的磅数差。预算情景独立于表 1。</p>
+<div class="links"><a href="payt.csv" download><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>两户称量记录 · CSV</a><a href="payt.py" download><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>复算程序 · Python</a></div><p class="hint">将本节文件保存在同一目录，用 Python 3 运行 <code>python payt.py</code>。无需安装第三方包。网页实验也可直接使用。</p></section>
+
+<section id="sources"><h2>数据与文献</h2><p class="citation">Fullerton, D., &amp; Kinnaman, T. C. (1996). Household responses to pricing garbage by the bag. <i>American Economic Review</i>, 86(4), 971–984. 观察设计见第 973–974 页，家庭与城市比较见表 2。下列工作论文为 1994 年版本。</p>
+<div class="refs"><a target="_blank" rel="noopener" href="https://econpapers.repec.org/article/aeaaecrev/v_3a86_3ay_3a1996_3ai_3a4_3ap_3a971-84.htm">期刊论文索引 ↗</a><a target="_blank" rel="noopener" href="https://www.nber.org/papers/w4670">NBER 工作论文 ↗</a></div></section>
+<div class="turn"><a href="bnpl.html">← 先买后付与电商盈利</a><a href="trademarks.html">一个商标值多少钱？ →</a></div></article></div></div></div></main>
+<footer><div class="wrap"><span>数据分析案例库　 /　《数据分析教程》配套资源</span><a href="#main">回到顶部 ↑</a></div></footer></body></html>

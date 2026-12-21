@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一个商标值多少钱？ · 《数据分析教程》</title><meta name="description" content="商标公告当天，公司股价和整个市场一起上涨。哪些变化可以用来估算商标的价值？"><link rel="stylesheet" href="./book.css"><script defer src="./lab.js"></script></head>
+<body><a class="skip" href="#main">跳至正文</a><header><div class="wrap nav"><a class="brand" href="./index.html"><svg aria-hidden="true" viewBox="0 0 42 42" width="37" height="37" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"><path d="M3 8c7-1 12 1 18 5 6-4 11-6 18-5v24c-7-1-12 1-18 5-6-4-11-6-18-5ZM21 13v24"/><path d="M9 16v10m6-7v9m12-8v8m6-13v11"/></svg><b>数据分析教程</b><small>DATA CASES</small></a><nav aria-label="站点导航"><a href="./index.html#cases">案例目录</a><a href="./index.html#map">按章选用</a><a href="./index.html#about">关于案例库</a></nav></div></header>
+<main id="main">
+<div class="article ochre" data-case="trademarks"><div class="wrap"><div class="crumb"><a href="index.html#cases">案例目录</a>　/　案例 03　/　公司金融</div>
+
+<div class="mast"><div><div class="eyebrow">DGSS2026　 /　事件研究 · 估值模型</div><h1>一个商标值多少钱？</h1>
+<p>从事件收益到估值　·　第 13–14、16 章</p></div><svg class="art" viewBox="0 0 280 150" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><defs><pattern id="h2" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><path d="M1 0v6" opacity=".5" stroke-width="1.3"/></pattern></defs><path d="M23 134h232" opacity=".28" stroke-width="1.2"/><g transform="rotate(-8 128 75)"><path d="M64 24h125v102H64z" fill="white"/><path d="M76 38h34M76 47h51M76 98h100M76 107h76"/><path d="m76 86 20-21 19 15 21-29 14 16 27-28v52H76Z" fill="url(#h2)"/></g><circle cx="183" cy="84" r="35" fill="white"/><circle cx="183" cy="84" r="28"/><path d="M209 110l22 22m-55-34V70h10a8 8 0 0 1 0 16h-10m10 0 9 12" stroke-width="4"/><path d="M220 24v16m-8-8h16M41 86v12m-6-6h12"/></svg></div>
+
+<div class="reader"><aside><div class="side"><small>本篇目录</small><a href="#news">申请、公告和注册，股价会在哪一天变？</a><a href="#window">把大盘的变化扣掉</a><a href="#signal">股价的变化里有多少属于商标？</a><a href="#lab">同一条消息，估值为何不同？</a><a href="#distribution">如何理解一项“典型”商标的价值？</a><a href="#tasks">课堂练习</a><a href="#materials">数据与程序</a><a href="#sources">数据与文献</a><button class="print" type="button">打印讲义 / 保存 PDF</button></div></aside>
+<article>
+<div class="articleinfo"><span>学生阅读版　·　教学初稿</span><span>2026.12.21</span></div>
+<section id="news"><h2><span>01</span>申请、公告和注册，股价会在哪一天变？</h2>
+<p>一家上市公司给新产品申请商标。财务部门能查到广告开支、设计费和注册费，却很少看到这个商标单独成交的价格。即使产品销量很好，也难把名称和标识的贡献同技术、质量及渠道的贡献分开。</p>
+<p>股票每天都有交易。如果一条商标消息改变了投资者对未来收入的判断，这个变化可能很快反映在公司市值上。Desai 等 (2026，第 2 节) 据此研究美国上市公司持有的商标。第一步是判断哪一天有新信息进入市场。</p>
+<p>企业提交申请后，美国专利商标局进行审查。通过初审的商标会被公告，其他利害关系人可以提出异议。正式注册还要满足后续条件。尤其是按意向使用 (Intent-to-use，简称 ITU) 提交的申请，企业通常要等到实际使用商标并提交证明后才能注册。</p>
+<p>假设企业在 3 月申请、8 月获公告，次年 2 月才完成注册。投资者可能在 8 月就已经调整了对这项商标的预期。若等到次年 2 月才去找股价变化，很可能漏掉这条消息的主要影响。</p></section>
+<section id="window"><h2><span>02</span>把大盘的变化扣掉</h2>
+<p>假设公告当天公司股价涨了 3%，大盘也涨了 2%。先把市场收益当作这家公司在没有新消息时的基准收益。公司多涨了 1 个百分点。下表用相同的方法处理随后两个交易日。</p>
+<figure><figcaption>表 1　公告日及随后两个交易日的收益率</figcaption><div class="scroll" tabindex="0" role="region" aria-label="表 1　公告日及随后两个交易日的收益率"><table><thead>
+<tr><th scope="col">交易日</th><th scope="col">公司收益率</th><th scope="col">市场收益率</th><th scope="col">公司减市场</th></tr></thead><tbody>
+<tr><th scope="row">公告日</th><td>3.0%</td><td>2.0%</td><td>1.0%</td></tr>
+<tr><th scope="row">第 1 日</th><td>0.2%</td><td>0.6%</td><td>−0.4%</td></tr>
+<tr><th scope="row">第 2 日</th><td>0.4%</td><td>−0.2%</td><td>0.6%</td></tr></tbody></table></div><small>三日均为教学设定。最后一列用当天公司收益率减去市场收益率。</small></figure>
+<p>沿用作者估值程序的口径，先逐日相减，再对调整后的日收益率复合累乘。按表中三天的数据计算，结果为</p><div class="eq"><span>1.01 × 0.996 × 1.006 − 1 ≈ 1.1996%</span></div>
+<p>若直接加总，结果为 1.2%。差异来自复合计算的交叉项。从回归分析的角度看，市场调整法相当于把正常收益模型的截距固定为 0、市场系数固定为 1。若从公告前的交易日估计截距和市场系数，再用事件期实际收益减去预测值，就得到另一种异常收益。若估计的截距恰好为 0、市场系数恰好为 1，两种算法就会给出相同的日异常收益。</p></section>
+<section id="signal"><h2><span>03</span>股价的变化里有多少属于商标？</h2>
+<p>即使扣除了大盘变动，公司也可能同时发布财报或获得专利。把三日市场调整收益全部归给商标，就把这些消息的影响也算了进来。</p>
+<p>作者将观测收益拆成商标相关成分与其他消息带来的噪声。在企业可以放弃使用无价值商标等假设下，模型约束商标价值非负，并结合股票波动和分布假设，估计给定观测收益时商标相关成分的条件期望。即使三日收益为负，模型也可能估出正值。</p>
+<p>还有一个容易忽略的问题。假设商标公告成功时价值 1,000 万美元，失败时价值为零。此前市场认为成功概率为 80%，已经把 800 万美元计入市值。公告只会带来余下的 200 万美元。按这个简化模型，要从增量恢复全部价值，就要把 200 万美元除以 1 − 0.8。</p></section>
+<section id="lab"><h2><span>04</span>同一条消息，估值为何不同？</h2>
+<p>记过滤后的商标相关收益率为 <i>g</i>，公告前公司市值为 <i>M</i>，事先估计的成功公告概率为 <i>p</i>，同日相关商标公告和专利授权合计 <i>N</i> 项。若按事件数均分合计变化，单项名义估值为</p><div class="eq"><span>V = g × M ÷ [(1 − p) × N]</span> <small>(1)</small></div>
+<p>这里的概率指市场事前预期商标能通过审查并公告的概率。公告之后能否注册是下一阶段的问题。均分也只是缺少单项信息时采用的分配假设。</p>
+<p>另设一组独立的教学条件。给定过滤后收益率为 0.4%，公告前市值为 20 亿美元，对应 800 万美元的市值增量。这个 0.4% 是为试算给定的输入，不能由表 1 的三个日收益率单独推算。</p>
+<div class="lab">
+<div class="labtop"><b>单项商标估值</b><button type="button" data-reset>恢复初值</button></div><label for="prior">事前成功公告概率 <b><output for="prior">80</output> %</b></label><input type="range" min="10" max="95" step="1" value="80" id="prior"><label for="events">同日相关事件数 <b><output for="events">2</output> 项</b></label><input type="range" min="1" max="8" step="1" value="2" id="events"><div class="feedback" aria-live="polite"></div></div>
+<p>保持已经观测到的市值增量不变。事前成功概率越高，要解释相同的意外增量，模型推算的全部价值就越大。当概率接近 1 时，很小的概率估计误差也会明显改变结果。</p></section>
+<section id="distribution"><h2><span>05</span>如何理解一项“典型”商标的价值？</h2>
+<p>论文把不同年份的估值换算成 2021 年购买力。若某年价格指数是 80，以 2021 年为 100，该年的名义估值就应乘以 100/80 再参与跨年比较。</p>
+<figure><figcaption>表 2　商标估值的分布</figcaption><div class="scroll" tabindex="0" role="region" aria-label="表 2　商标估值的分布"><table><thead>
+<tr><th scope="col">类型</th><th scope="col">数量</th><th scope="col">均值</th><th scope="col">中位数</th><th scope="col">第 95 百分位数</th></tr></thead><tbody>
+<tr><th scope="row">全部</th><td>465,521</td><td>57.45</td><td>19.82</td><td>234.19</td></tr>
+<tr><th scope="row">商业使用</th><td>284,634</td><td>52.03</td><td>17.88</td><td>209.09</td></tr>
+<tr><th scope="row">意向使用</th><td>180,887</td><td>66.02</td><td>23.71</td><td>272.46</td></tr></tbody></table></div><small>据 Desai 等 (2026)，表 2，Panel A。金额为百万美元，按 2021 年购买力计。估值按年度缩尾。</small></figure>
+<p>全部商标的平均估值接近中位数的三倍。少数高估值商标会把均值拉高。若一家企业关心排在中间的商标值多少钱，中位数更直接。若要汇总一组商标的价值，简单地把中位数乘以数量可能漏掉高值部分。</p>
+<p>两类商标面向的产品可能处于不同开发阶段，企业也会选择何时申请。表中差距并不能告诉同一家企业，换一种申请方式就能增加多少价值。</p></section>
+<section id="tasks"><h2>课堂练习</h2><ol><li>把表 1 的大盘系数改为 1.2，截距仍取 0。重新计算三日异常收益，写出改变基准的理由。</li><li>公告前市值不变，能否找到两组不同的概率和事件数，使单项估值相同？解释为什么。</li><li>假设企业同日发布盈利预警。写一段给投资经理的说明，区分市场反应、模型估值与企业能收到的现金。</li></ol></section>
+<section id="materials"><h2>数据与程序</h2>
+<p>表 1 的构造收益率在文件中用小数表示。程序比较加总与复合收益，并单独演示式 (1)。不包含公司的真实收益记录，也不执行原论文的噪声过滤。</p>
+<div class="links"><a href="trademarks.csv" download><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>三日收益率 · CSV</a><a href="trademarks.py" download><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>复算程序 · Python</a></div><p class="hint">将本节文件保存在同一目录，用 Python 3 运行 <code>python trademarks.py</code>。无需安装第三方包。网页实验也可直接使用。</p></section>
+
+<section id="sources"><h2>数据与文献</h2><p class="citation">Desai, P., Gavrilova, E., Silva, R. C., &amp; Soares, M. (2026). The value of trademarks. <i>Journal of Financial Economics</i>, 185, 104358. 事件选择与估值模型见第 2、4 节。</p>
+<div class="refs"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jfineco.2026.104358">期刊论文 ↗</a><a target="_blank" rel="noopener" href="https://run.unl.pt/entities/publication/8aca8037-4373-4d6b-b1b7-b498dd7de309">机构存档 ↗</a><a target="_blank" rel="noopener" href="https://doi.org/10.17632/98dbspc9cz.3">复现资料 V3 ↗</a></div></section>
+<div class="turn"><a href="payt.html">← 垃圾按量收费与居民响应</a><a href="credit.html">没有信用评分，信用卡该发给谁？ →</a></div></article></div></div></div></main>
+<footer><div class="wrap"><span>数据分析案例库　 /　《数据分析教程》配套资源</span><a href="#main">回到顶部 ↑</a></div></footer></body></html>
