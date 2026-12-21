@@ -583,7 +583,7 @@ document
       fmt(out) +
       "</td><td>" +
       fmt(into) +
-      "</td></tr></tbody></table></div><small>同类转账为 " +
+      "</td></tr></tbody></table></div><small>注：同类转账为 " +
       fmt(row[idx]) +
       " 十亿美元。行、列按发起方和接收方确定。原表未出现的类别组合在此按零填入。</small></figure>"
   }

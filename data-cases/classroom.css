@@ -78,7 +78,9 @@ fieldset{display:flex;flex-wrap:wrap;gap:5px 18px;border:0;padding:0;margin:0}le
 .plotrow i{display:block;background:var(--blue);height:16px}.plot figcaption{margin-top:10px}
 .links,.refs{gap:9px;flex-wrap:wrap;justify-content:flex-start}.links a{margin:0 0 10px;gap:6px}
 .refs{gap:8px 22px}.refs a{font:15px/1.6 var(--sans);color:#176185}
-code{font: .9em/1.6 "Liberation Mono",monospace}.hint,.citation{font-size:15px;color:#404040;line-height:1.8}.turn{gap:16px;border-top:1px solid var(--rule);margin-top:38px;padding:20px 0;color:var(--blue);font:15px/1.8 var(--sans)}.turn a:last-child{text-align:right}
+
+:root{--code-font:Consolas,"SFMono-Regular",Menlo,"Liberation Mono","DejaVu Sans Mono","Noto Sans Mono CJK SC",monospace}
+code{font:.9em/1.6 var(--code-font);font-variant-ligatures:none}.hint,.citation{font-size:15px;color:#404040;line-height:1.8}.turn{gap:16px;border-top:1px solid var(--rule);margin-top:38px;padding:20px 0;color:var(--blue);font:15px/1.8 var(--sans)}.turn a:last-child{text-align:right}
 @media(max-width:1050px){
  .split{grid-template-columns:.91fr 1.09fr;gap:4%}.intro p{font-size:16px}.feature{padding:20px}.people{gap:4px}.person b{font-size:17px}
  .inside,.guide{padding:18px}.cards{gap:16px}.reader{grid-template-columns:195px minmax(0,1fr);gap:4%}.mast .art{height:122px}
@@ -334,7 +336,15 @@ header nav a[aria-current]:after,header nav a:hover:after{opacity:1}
 .fullcase .prompt p{text-align:left}
 .fullcase .prompt p+p{margin-top:10px}
 .fullcase pre{font-size:15px;line-height:1.72;overflow-x:auto;background:#f3f7fb;padding:18px 20px;color:#0e2f55;border-block:1px solid #dae5f3;margin:1.35em 0;tab-size:4}
-.fullcase pre code{font-size:inherit}
+.fullcase pre{font-family:var(--code-font);overflow-y:hidden;white-space:pre}
+.fullcase pre code{font:inherit;font-variant-ligatures:none;color:#1e3049}
+.language-python .py-keyword{color:#8533a8;font-weight:700}
+.language-python .py-string{color:#006144}
+.language-python .py-function{color:#054bb3}
+.language-python .py-operator{color:#9b2356}
+.language-python :is(.py-number,.py-constant){color:#a0350a}
+.language-python :is(.py-parameter,.py-attribute){color:#65431d}
+.language-python .py-comment{color:#536276;font-style:italic}
 .fullcase figure{margin:28px auto;break-inside:avoid}
 .fullcase figcaption{font-weight:550;font-family:var(--sans);color:#111}
 .fullcase .diagram img{display:block;width:100%;height:auto;min-width:535px;margin:auto}
@@ -383,7 +393,7 @@ header nav a[aria-current]:after,header nav a:hover:after{opacity:1}
  .fullcase h3{break-after:avoid;margin:10pt 0 4pt}
  .fullcase figure,.fullcase .prompt{margin:10pt 0}
  .fullcase .handout{display:none}
- .fullcase pre{font-size:8.5pt;white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid;padding:8pt}
+ .fullcase pre{font-size:9pt;line-height:13pt;overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid;padding:8pt}
  .fullcase .netview{break-inside:avoid}
 }
 .fullcase #terra-ledger{scroll-margin-top:108px}.article .fullcase .links a[download]:focus-visible,.fullcase .scroll:focus-visible{outline:2px solid #0655bf;outline-offset:1px}.reader .side a.subnav{font-size:13.5px;padding-left:25px;color:#0753bd}.fullcase .textual th,.fullcase .textual td{line-height:1.65}
@@ -476,3 +486,5 @@ figcaption>small{display:block;text-align:left;font-weight:400}
  .student-zip{display:none}
  article .eq,article .eq>small,.fullcase .mathrow,.fullcase .mathrow>small{font-size:inherit}
 }
+
+.article figure small{color:#404040;text-align:left;text-indent:0;font-weight:400}
