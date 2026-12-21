@@ -1,0 +1,6 @@
+﻿order_id,customer,amount,cancelled,payment
+01,甲,60,0,银行卡
+02,甲,40,0,银行卡
+03,丙,80,20,
+04,丁,90,10,BNPL
+05,戊,40,0,银行卡

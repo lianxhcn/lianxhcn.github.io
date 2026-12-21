@@ -1,0 +1,14 @@
+permno,year,book_assets_real,coverage
+10101,2010,500,complete
+10101,2011,600,complete
+10102,2010,200,complete
+10102,2011,240,complete
+10103,1988,100,complete
+10104,2010,300,complete
+10104,2011,320,complete
+10105,1988,150,complete
+10105,1989,180,complete
+10106,2010,400,complete
+10106,2011,420,unknown
+10107,2016,1000,complete
+10108,2016,250,complete

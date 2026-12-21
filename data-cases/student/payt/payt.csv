@@ -1,0 +1,5 @@
+household,period,size,bins,trash_lb,recycle_lb
+甲,before,2,2,36,4
+甲,after,2,1,36,4
+乙,before,2,2,36,4
+乙,after,2,1,26,14

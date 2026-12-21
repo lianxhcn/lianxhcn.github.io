@@ -1,0 +1,10 @@
+# 建议 Python 3.12。用已有 Jupyter 时，请在同一 Python 环境中装缺少的包。
+numpy>=1.26,<3
+pandas>=2.2,<3
+scipy>=1.11,<2
+matplotlib>=3.8,<4
+ipython>=8,<10
+ipykernel>=6,<8
+nbformat>=5.10,<6
+nbclient>=0.10,<1
+jupyterlab>=4,<5

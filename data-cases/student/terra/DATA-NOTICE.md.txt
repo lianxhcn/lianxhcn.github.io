@@ -1,0 +1,21 @@
+# 数据来源、许可与使用边界
+
+## 来源与身份
+
+Liu, J., Makarov, I., & Schoar, A. (2026). Anatomy of a run: The Terra Luna crash. *Journal of Financial Economics*, 184, 104359. https://doi.org/10.1016/j.jfineco.2026.104359
+
+Liu, Jiageng; Makarov, Igor; Schoar, Antoinette (2026). Anatomy of a Run: The Terra Luna Crash. Mendeley Data, V4. https://doi.org/10.17632/j5d8n7hzdy.4
+下载页：https://data.mendeley.com/datasets/j5d8n7hzdy/4
+
+- 原始内层包：`terra-luna-run-replication.zip`，数据文件路径：`terra-luna-run-replication/data/network/volume_by_group_token.csv`。
+- 学生输入：`data/volume_by_group_token.csv`；原字节不变，25,487 B，747 条记录。
+- SHA-256：`0996e6a72e523b54b6dd49ce3d941ebb5815c30e9bf7013edcf335249eee3943`。
+- 作者 Datasets.md #32 标为 NODE (transfers) + AUTHOR (types)；作者报告的样本期为 2021-09-30 至 2022-05-06。
+- 真实的链上数据经过作者处理后的类别汇总，不是模拟数据，不是原始交易日志，不包含日度时间或钱包标识。
+- Notebook 三节点小例子为教学构造，与真实 CSV 区分。
+
+## 许可与署名
+
+复现包 LEVEL: data/output CC BY 4.0, source code MIT。见作者原始许可证 `data/SOURCE-LICENSE.txt` 和 https://creativecommons.org/licenses/by/4.0/。本案例的图形、计算和课程设计属于教学改编，已注明作者、来源、数据版本及改编方式，未修改 CSV 原始字节。数据提供者的说明中提示 Kaiko、Flipside、Nansen 等供应商的素材可能另受原始条款约束；本案只使用明确标为 NODE + AUTHOR 的类别汇总，不转存其余数据或论文全文。
+
+使用上述数据时，请保留作者署名、数据版本、来源及许可说明，并标明所做的改动。本说明只涉及本页列出的类别汇总数据，不能据此推断其他数据或论文全文的分发权限。

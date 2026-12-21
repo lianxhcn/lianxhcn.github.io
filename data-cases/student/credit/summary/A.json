@@ -1,0 +1,66 @@
+{
+  "selected": 300,
+  "mature": 296,
+  "mature_and_complete": 296,
+  "with_first_year_billing": 296,
+  "admitted": 296,
+  "strict_positive": 151,
+  "inclusive_positive": 260,
+  "all_zero_orders": 13,
+  "admitted_zero_orders": 12,
+  "groups": [
+    {
+      "orders_group": "0",
+      "n": 12,
+      "positives": 5
+    },
+    {
+      "orders_group": "1–4",
+      "n": 105,
+      "positives": 53
+    },
+    {
+      "orders_group": "5–14",
+      "n": 97,
+      "positives": 51
+    },
+    {
+      "orders_group": "15+",
+      "n": 82,
+      "positives": 42
+    }
+  ],
+  "files": [
+    [
+      "applications",
+      617,
+      300,
+      300
+    ],
+    [
+      "orders",
+      4760,
+      299,
+      4760
+    ],
+    [
+      "launches",
+      19687,
+      300,
+      17268
+    ],
+    [
+      "daily",
+      155643,
+      300,
+      155200
+    ],
+    [
+      "card_events",
+      31648,
+      300,
+      17238
+    ]
+  ],
+  "provenance": "V2 · R04 小表 A 汇总及 R05 v2 表 1、图 1。没有 A 的逐人异常标志。"
+}

@@ -1,60 +1,6 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>没有信用评分，信用卡该发给谁？ · 《数据分析教程》</title><meta name="description" content="第一次办卡的人没有足够的借贷记录。购物平台上的订单能否提供线索？怎样检验模型选出的名单？"><link rel="stylesheet" href="./book.css"><script defer src="./lab.js"></script></head>
-<body><a class="skip" href="#main">跳至正文</a><header><div class="wrap nav"><a class="brand" href="./index.html"><svg aria-hidden="true" viewBox="0 0 42 42" width="37" height="37" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"><path d="M3 8c7-1 12 1 18 5 6-4 11-6 18-5v24c-7-1-12 1-18 5-6-4-11-6-18-5ZM21 13v24"/><path d="M9 16v10m6-7v9m12-8v8m6-13v11"/></svg><b>数据分析教程</b><small>DATA CASES</small></a><nav aria-label="站点导航"><a href="./index.html#cases">案例目录</a><a href="./index.html#map">按章选用</a><a href="./index.html#about">关于案例库</a></nav></div></header>
-<main id="main">
-<div class="article plum" data-case="credit"><div class="wrap"><div class="crumb"><a href="index.html#cases">案例目录</a>　/　案例 04　/　金融科技</div>
-
-<div class="mast"><div><div class="eyebrow">CGHM2027　 /　分类预测 · 模型评价</div><h1>没有信用评分，信用卡该发给谁？</h1>
-<p>从风险预测到审批　·　第 11–12、17–21 章</p></div><svg class="art" viewBox="0 0 280 150" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><defs><pattern id="h3" width="6" height="6" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><path d="M1 0v6" opacity=".5" stroke-width="1.3"/></pattern></defs><path d="M23 134h232" opacity=".28" stroke-width="1.2"/><g transform="rotate(10 166 68)"><rect x="93" y="24" width="131" height="77" rx="9" fill="url(#h3)"/><path d="M94 39h129v13H94z" fill="white"/></g><g transform="rotate(-7 116 88)"><rect x="42" y="43" width="141" height="83" rx="9" fill="white"/><rect x="56" y="61" width="23" height="17" rx="4" fill="url(#h3)"/><path d="M56 94h18m8 0h18m8 0h18m8 0h18m-96 15h36" stroke-width="3"/><circle cx="151" cy="65" r="10"/><circle cx="162" cy="65" r="10"/></g><circle cx="207" cy="104" r="22" fill="white"/><path d="m196 104 8 8 14-17" stroke-width="4"/></svg></div>
-
-<div class="reader"><aside><div class="side"><small>本篇目录</small><a href="#first">第一张信用卡</a><a href="#label">先画一条时间线</a><a href="#rank">怎样判断平台订单是否有用？</a><a href="#lab">排序之后，门槛放在哪里？</a><a href="#decision">更赚钱的规则会多发卡吗？</a><a href="#tasks">课堂练习</a><a href="#materials">数据与程序</a><a href="#sources">数据与文献</a><button class="print" type="button">打印讲义 / 保存 PDF</button></div></aside>
-<article>
-<div class="articleinfo"><span>学生阅读版　·　教学初稿</span><span>2026.12.21</span></div>
-<section id="first"><h2><span>01</span>第一张信用卡</h2>
-<p>银行通常会向征信机构查询申请人借过多少钱，有没有按时还款。但一个从未向金融机构借过钱的人，恰好缺少这类记录。对他来说，办一张信用卡、按时归还每期账单，正是积累信用记录的一种途径。</p>
-<p>在墨西哥，Rappi 平台上的顾客可以订餐、买日用品，也可以申请 RappiCard 信用卡。Chioda 等 (2027，第 2 节) 研究的是其中没有足够资料获得常规信用评分的申请人。这与已经多次逾期、因而评分较低的情形有一个重要区别。前者缺少可据以判断的记录，后者已有不利的还款记录。</p>
-<p>当时发卡方会参考一项基于居住地的分数。住在同一地区的人可能得到相同分数，个人消费习惯却相差很大。平台知道顾客在办卡前下过多少单、最近一次购物是什么时候。这些记录有助于判断谁更可能违约吗？</p></section>
-<section id="label"><h2><span>02</span>先画一条时间线</h2>
-<p>假设一位顾客在 2024 年 2 月 20 日提交申请，2 月 29 日取得信用卡。我们希望用申请时已经知道的资料预测未来的还款表现。只有日期、没有准确时刻的订单，先保守地排除申请日当天的记录。</p>
-<figure><figcaption>表 1　一位顾客的申请和还款记录</figcaption><div class="scroll" tabindex="0" role="region" aria-label="表 1　一位顾客的申请和还款记录"><table><thead>
-<tr><th scope="col">日期</th><th scope="col">发生的事</th><th scope="col">用途</th></tr></thead><tbody>
-<tr><th scope="row">2024-02-19</th><td>下单</td><td>申请前特征</td></tr>
-<tr><th scope="row">2024-02-20</th><td>申请并再次下单</td><td>当天订单不用</td></tr>
-<tr><th scope="row">2024-02-29</th><td>发卡</td><td>还款观察期起点</td></tr>
-<tr><th scope="row">2025-02-27</th><td>逾期 60 天</td><td>首年内</td></tr>
-<tr><th scope="row">2025-02-28</th><td>逾期 61 天</td><td>首周年当天</td></tr></tbody></table></div><small>教学构造记录。本例用下一个日历年的 2 月 28 日作首周年日，观察到首周年前一天。</small></figure>
-<p>论文把发卡后 12 个月内有过一次逾期超过 60 天的持卡人记为违约。设该顾客首年每天的账单记录都齐全，其他日子的逾期天数都不超过 59 天。首年最长逾期是 60 天，按这个定义标签为 0。若把条件改成“至少 60 天”，或者把首周年当天也放进来，标签都会变成 1。</p>
-<p>一张刚发出两个月的卡即使从未逾期，首年的结果仍然未知。构造标签前要检查是否观察满一年、有没有发生账款，以及同一账户同一天的记录是否冲突。把还没看完的人直接记成 0，会系统性地低估这批人的风险。</p></section>
-<section id="rank"><h2><span>03</span>怎样判断平台订单是否有用？</h2>
-<p>模型给每位顾客预测一个违约概率。若从实际违约者和未违约者中各抽一人，模型把违约者排在风险更高一边就算排对，同分计半次。比较所有这样的配对，得到的平均分就是 ROC 曲线下面积 (AUC)。</p>
-<p>举一个教学例子。两名违约者的分数为 0.8 和 0.4，两名未违约者为 0.5 和 0.2。四次配对中，只有 0.4 对 0.5 没排对。AUC 为 3/4。即使把四个分数都缩小一半，顺序也不变。可见，排序准确与概率本身准确是两个问题。</p>
-<p>原论文的建模样本为 146,036 名持卡人。作者留出 29,208 人作测试，其余 116,828 人用于训练和选择参数。测试集不参与调参。表 2 比较同一批人，先固定算法，再固定资料。</p>
-<figure><figcaption>表 2　同一测试集上的违约风险排序</figcaption><div class="scroll" tabindex="0" role="region" aria-label="表 2　同一测试集上的违约风险排序"><table><thead>
-<tr><th scope="col">算法</th><th scope="col">使用的资料</th><th scope="col">测试集 AUC</th></tr></thead><tbody>
-<tr><th scope="row">XGBoost</th><td>全部</td><td>0.791</td></tr>
-<tr><th scope="row">XGBoost</th><td>去掉平台交易资料</td><td>0.654</td></tr>
-<tr><th scope="row">Logit (L1 正则化)</th><td>全部</td><td>0.763</td></tr></tbody></table></div><small>论文表 3 与网络附表 E.3 的报告值。使用真实研究样本，非公开合成数据的计算结果。</small></figure>
-<p>XGBoost 依次拟合多棵树，后续树利用前面模型预测中尚未解释的部分。带 L1 惩罚的 Logit 在拟合时会压缩系数，有些系数会被压到零。固定 XGBoost，去掉交易资料后 AUC 低了 0.137。保留全部资料改用表中的 Logit，低了 0.028。</p>
-<p>在这两项比较中，去掉交易资料带来的变化更大。这是对现有样本预测表现的比较。不能据此推断，鼓励顾客在办卡前多点几次外卖，就能降低他们的违约概率。</p></section>
-<section id="lab"><h2><span>04</span>排序之后，门槛放在哪里？</h2>
-<p>假设下表是六名曾经拿到卡的顾客。风险分数来自模型，月利润是事后才看到的结果。用这批验证记录试选门槛，规定分数不高于门槛就批准。获批者按历史利润计入，拒绝者的贡献记为零。</p>
-<figure><figcaption>表 3　六名顾客的验证记录</figcaption><div class="scroll" tabindex="0" role="region" aria-label="表 3　六名顾客的验证记录"><table><thead>
-<tr><th scope="col">顾客</th><th scope="col">甲</th><th scope="col">乙</th><th scope="col">丙</th><th scope="col">丁</th><th scope="col">戊</th><th scope="col">己</th></tr></thead><tbody>
-<tr><th scope="row">风险分数</th><td>0.05</td><td>0.10</td><td>0.20</td><td>0.20</td><td>0.35</td><td>0.65</td></tr>
-<tr><th scope="row">月利润</th><td>8</td><td>4</td><td>−18</td><td>12</td><td>−9</td><td>5</td></tr></tbody></table></div><small>独立教学算例，利润用假设货币单位表示。风险分数相同的两人必须按同一规则处理。</small></figure>
-<div class="lab">
-<div class="labtop"><b>试一试审批门槛</b><button type="button" data-reset>恢复初值</button></div><label for="threshold">最高可接受分数<select id="threshold"><option value="-1">全部拒绝</option><option value="0.05">0.05</option><option value="0.1">0.10</option><option value="0.2" selected>0.20</option><option value="0.35">0.35</option><option value="0.65">0.65 (全批)</option></select></label><div class="feedback" aria-live="polite"></div></div>
-<p>在验证集上挑出门槛后，应将规则固定，再用未参与选择的测试集评价。若在测试集上继续挑到满意为止，最后报告的“样本外表现”就受到了这批人实际利润的影响。</p></section>
-<section id="decision"><h2><span>05</span>更赚钱的规则会多发卡吗？</h2>
-<p>发卡方还可以直接预测利润。利用论文表 4 和附表 A.5、A.9 的分组结果，在原来的 29,208 名测试对象中重新审批。按违约风险审批时批准 20,281 人，按预计利润审批时批准 17,820 人。后者少批了 2,461 人。</p>
-<p>按公开的分组份额和历史利润回算，利润规则下每名候选人每月约多贡献 0.54 墨西哥比索。分母包括被拒绝的人，这样才同时考虑发卡量和单卡收益。两种规则的利润比 (风险规则除以利润规则) 的 95% 置信区间为 0.900 至 1.016，包含 1，现有证据尚不足以断定哪一种总体利润更高。</p>
-<p>这些人当年都拿到了卡。发卡方知道他们的还款结果，却不知道当年被拒绝的人拿到卡后会怎样。要评价面向全体新申请人的政策，还需要另外的证据。</p></section>
-<section id="tasks"><h2>课堂练习</h2><ol><li>若把申请后三个月内的订单数用作预测变量，部署到新申请时会遇到什么困难？</li><li>修改表 3 的审批门槛。若至少要批四人，哪条可行规则的验证利润最高？解释为什么不能单独排除丙。</li><li>用两句话向经理说明表 2 的比较。另写一句，解释为什么无法从中选定利润最高的审批门槛。</li></ol></section>
-<section id="materials"><h2>数据与程序</h2>
-<p>程序按表 3 的分数选人，比较不同门槛下的批准人数与总利润。六人记录由教学团队构造。作者资料中的 <code>Pseudo.zip</code> 另含合成数据，适合练习建表和建模，不能用它重现表 2 的实证结果。</p>
-<div class="links"><a href="credit.csv" download><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>六人验证记录 · CSV</a><a href="credit.py" download><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>复算程序 · Python</a></div><p class="hint">将本节文件保存在同一目录，用 Python 3 运行 <code>python credit.py</code>。无需安装第三方包。网页实验也可直接使用。</p></section>
-
-<section id="sources"><h2>数据与文献</h2><p class="citation">Chioda, L., Gertler, P., Higgins, S., &amp; Medina, P. C. (2027). FinTech lending to borrowers with no credit history. <i>Journal of Financial Economics</i>, 187, 104413. 违约与利润定义见第 3.4 节，预测与审批见第 4 节。</p>
-<div class="refs"><a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.jfineco.2026.104413">期刊论文 ↗</a><a target="_blank" rel="noopener" href="https://seankhiggins.com/assets/md/ChiodaGertlerHigginsMedina_FinTechLendingToBorrowersWithNoCreditHistory.md">作者公开稿 ↗</a><a target="_blank" rel="noopener" href="https://data.mendeley.com/datasets/yjvpj8z67v/2">复现资料 V2 ↗</a></div></section>
-<div class="turn"><a href="trademarks.html">← 一个商标值多少钱？</a><a href="terra.html">Terra 的交易网络 →</a></div></article></div></div></div></main>
-<footer><div class="wrap"><span>数据分析案例库　 /　《数据分析教程》配套资源</span><a href="#main">回到顶部 ↑</a></div></footer></body></html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>没有信用评分，信用卡该发给谁？ | 数据分析教程</title><link rel="canonical" href="https://lianxhcn.github.io/data-cases/#credit">
+<script>const map={"credit-data": "credit-data", "credit-decision": "credit-decision", "credit-first": "credit-first", "credit-lab": "credit-lab", "credit-label": "credit-label", "credit-materials": "credit-materials", "credit-model": "credit-model", "credit-orders": "credit-orders", "credit-rank": "credit-rank", "credit-sources": "credit-sources", "credit-tasks": "credit-tasks", "credit-threshold": "credit-threshold", "credit-toc": "credit-toc", "data": "credit-data", "decision": "credit-decision", "first": "credit-first", "lab": "credit-lab", "label": "credit-label", "materials": "credit-materials", "model": "credit-model", "orders": "credit-orders", "rank": "credit-rank", "sources": "credit-sources", "tasks": "credit-tasks", "threshold": "credit-threshold", "toc": "credit-toc"}, key=location.hash.slice(1);
+location.replace("./"+location.search+"#"+(Object.prototype.hasOwnProperty.call(map,key)?map[key]:"credit"))</script>
+<noscript><meta http-equiv="refresh" content="0;url=./#credit"></noscript></head>
+<body><p><a href="./#credit">阅读《没有信用评分，信用卡该发给谁？》</a></p></body></html>
