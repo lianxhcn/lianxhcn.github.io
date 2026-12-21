@@ -390,3 +390,5 @@ header nav a[aria-current]:after,header nav a:hover:after{opacity:1}
 
 #scores img, .fullcase .diagram img{height:auto}
 @media print{.diagram img{break-inside:avoid}}
+
+figcaption>small{display:block;text-align:left;font-weight:400}

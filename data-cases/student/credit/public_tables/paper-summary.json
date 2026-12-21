@@ -5,17 +5,57 @@
   "appendix_url": "https://ars.els-cdn.com/content/image/1-s2.0-S0304405X26001844-mmc1.pdf",
   "description": "Public aggregate values only. Shares and group averages are rounded as published; approval counts from table A.9. No borrower records. Profits per month in MXN, first 12 months. Test candidates originally approved and observed.",
   "test_n": 29208,
-  "paper_training_thresholds": {"default_probability_strict_lt": "0.25", "predicted_monthly_profit_mxn_strict_gt": "-7"},
-  "table_3": {"default_model_auc_all": "0.791", "default_model_auc_without_transactions": "0.654", "default_over_profit_ratio": "0.958", "ratio_ci95": ["0.900", "1.016"]},
+  "paper_training_thresholds": {
+    "default_probability_strict_lt": "0.25",
+    "predicted_monthly_profit_mxn_strict_gt": "-7"
+  },
+  "table_3": {
+    "default_model_auc_all": "0.791",
+    "default_model_auc_without_transactions": "0.654",
+    "default_over_profit_ratio": "0.958",
+    "ratio_ci95": ["0.900", "1.016"]
+  },
   "table_4a_percent_of_all_test_candidates": {
-    "default_model": {"approved_nondefault": "62.2", "approved_default": "7.2", "rejected_nondefault": "17.6", "rejected_default": "13.0"},
-    "profits_model": {"approved_nondefault": "54.9", "approved_default": "6.1"}
+    "default_model": {
+      "approved_nondefault": "62.2",
+      "approved_default": "7.2",
+      "rejected_nondefault": "17.6",
+      "rejected_default": "13.0"
+    },
+    "profits_model": {
+      "approved_nondefault": "54.9",
+      "approved_default": "6.1"
+    }
   },
   "table_4c_and_a5": [
-    {"group": "both", "share": "0.582", "mean_monthly_mxn": "21.65", "approved_default_rule": true, "approved_profit_rule": true},
-    {"group": "default_only", "share": "0.113", "mean_monthly_mxn": "-2.72", "approved_default_rule": true, "approved_profit_rule": false},
-    {"group": "profit_only", "share": "0.029", "mean_monthly_mxn": "8.15", "approved_default_rule": false, "approved_profit_rule": true},
-    {"group": "neither", "share": "0.277", "mean_monthly_mxn": "-79.78", "approved_default_rule": false, "approved_profit_rule": false}
+    {
+      "group": "both",
+      "share": "0.582",
+      "mean_monthly_mxn": "21.65",
+      "approved_default_rule": true,
+      "approved_profit_rule": true
+    },
+    {
+      "group": "default_only",
+      "share": "0.113",
+      "mean_monthly_mxn": "-2.72",
+      "approved_default_rule": true,
+      "approved_profit_rule": false
+    },
+    {
+      "group": "profit_only",
+      "share": "0.029",
+      "mean_monthly_mxn": "8.15",
+      "approved_default_rule": false,
+      "approved_profit_rule": true
+    },
+    {
+      "group": "neither",
+      "share": "0.277",
+      "mean_monthly_mxn": "-79.78",
+      "approved_default_rule": false,
+      "approved_profit_rule": false
+    }
   ],
   "table_a9_approved_counts": {
     "default_model": [8031, 12250],
