@@ -34,7 +34,11 @@
     const targetSide = pane.querySelector(".side")
     if (targetSide) targetSide.scrollTop = 0
     if (dest && dest !== pane && pane.contains(dest)) {
-      for (let parent = dest.parentElement; parent; parent = parent.parentElement)
+      for (
+        let parent = dest.parentElement;
+        parent;
+        parent = parent.parentElement
+      )
         if (parent.tagName === "DETAILS") parent.open = true
       if (dest.tagName === "DETAILS") dest.open = true
       dest.scrollIntoView({ block: "start" })
@@ -327,7 +331,8 @@ document
       }
       if (page === "credit") {
         const threshold = $("#credit-threshold")
-        $("#credit-print").textContent = "审批门槛为 " + threshold.selectedOptions[0].text
+        $("#credit-print").textContent =
+          "审批门槛为 " + threshold.selectedOptions[0].text
         const rows = [
           ["甲", 0.05, 8],
           ["乙", 0.1, 4],
@@ -356,7 +361,8 @@ document
             [8, 2, 0],
             [0, 4, 3],
           ]
-        $("#terra-print").textContent = "观察类别 " + (selected.map(i => names[i]).join("、") || "未选择")
+        $("#terra-print").textContent =
+          "观察类别 " + (selected.map((i) => names[i]).join("、") || "未选择")
         let hits = [],
           grid = "<span>从 / 到</span><b>A</b><b>B</b><b>C</b>"
         matrix.forEach((row, i) => {
@@ -603,7 +609,6 @@ document
     by(k).addEventListener("change", show)
   restoreLedger()
 })()
-
 
 // Progressive enhancement. Leave the precomputed lesson visible if initialization fails.
 document.documentElement.classList.add("labs-ready")
