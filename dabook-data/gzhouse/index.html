@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="用广州住房历史成交展示记录学习测量、清洗、多对一连接与分布比较。附可独立运行的模拟实验。">
+
+<title>广州住房交易记录 · 配套数据集 | 数据分析：从问题到证据</title>
+<link rel="icon" type="image/svg+xml" href="../assets/book.svg">
+<link rel="stylesheet" href="../assets/reader.css"><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/study.css">
+<script src="../assets/offline.js" defer></script>
+<script src="../assets/downloads.js" defer></script>
+<script src="../assets/reader.js" defer></script>
+</head>
+<body id="top" class="example">
+<a href="#main" class="skip">跳至正文</a>
+<header><div class="wrap nav">
+<a href="../index.html" class="brand"><img alt="" src="../assets/book.svg" width="41" height="41"><b>数据分析：从问题到证据</b></a>
+<nav aria-label="主导航">
+<a href="../index.html" data-nav="top" >首页</a>
+<a href="../index.html#local" data-nav="local">课堂选读</a>
+<a href="../index.html#chapters" data-nav="chapters">章节索引</a>
+<a href="../index.html#datasets" data-nav="datasets" aria-current="page">数据目录</a>
+<a href="../index.html#labs" data-nav="labs">实验材料</a>
+<a class="external" href="https://lianxhcn.github.io/data-cases/" target="_blank" rel="noopener">数据分析 · 案例库 ↗</a>
+</nav></div></header>
+<main id="main">
+<div class="mast"><div class="wrap">
+<div class="crumb"><a href="../index.html">配套数据集</a> / <a href="../index.html#datasets">数据目录</a> / 广州住房</div>
+<div class="hero-art" aria-hidden="true"></div>
+<div class="headline"><div class="eyebrow">跨章范例　/　第 9、11、12、13 章　/　试编</div>
+<h1>广州住房交易记录</h1><p>棠下和科学城，哪个板块的住房单价更高？</p><div class="actions"><a class="btn" href="#lab">获取实验材料 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a class="textlink" href="#data">阅读数据说明 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
+</div></div>
+<div class="wrap reader">
+<aside><div class="toc"><strong>范例导航</strong>
+<a href="#findings">先看结果</a><a href="#data">来源与变量</a>
+<a href="#ch09"><span>第 9 章</span>测量单价</a><a href="#ch11"><span>第 11 章</span>清洗记录</a><a href="#ch12"><span>第 12 章</span>连接两表</a><a href="#ch13"><span>第 13 章</span>比较分布</a><a href="#lab">实验材料</a><a href="#practice">拓展练习</a>
+</div></aside>
+<article>
+<section id="findings"><h2>均价和中位数，为什么排序相反？</h2>
+<p>在 2024 年的样本中，棠下的平均单价比科学城高约 <strong>1,094</strong> 元/平方米。改看中位数，棠下却低了 <strong>2,754</strong> 元/平方米。先读图，再试试只看面积相近的住房。</p>
+<div class="figurebox" id="compare">
+<div class="figuretop"><h3>四个板块的成交单价分布</h3>
+<div class="seg js-only" role="group" aria-label="选择面积范围"><button aria-pressed="true" data-mode="all">全部面积</button><button aria-pressed="false" data-mode="mid">60–100 平方米</button></div></div>
+<div class="legend"><span><i class="band"></i>中间 50% 的记录</span><span><i class="dot"></i>中位数</span><span><i class="diamond"></i>均值</span><small>元/平方米</small></div>
+<div aria-live="polite">
+<div class="plot" id="plot-all" >
+<div class="graph" role="img" aria-label="2024 年四个板块全部面积的单价分布，数值详见下表">
+<div class="chartrow heading"><b>板块</b><span class="ticks"><i style="left:0%">2 万</i><i style="left:25%">3 万</i><i style="left:50%">4 万</i><i style="left:75%">5 万</i><i style="left:100%">6 万</i></span><b>中位数</b><b>均值</b></div>
+<div class="chartrow"><b>科学城<small>477 条</small></b>
+<div class="rail"><div class="band" style="left:13.6025%;width:27.5375%"></div><i class="dot" style="left:27.14%"></i><i class="diamond" style="left:26.026300000000003%"></i></div>
+<strong>30,856</strong><span>30,411</span></div>
+<div class="chartrow"><b>棠下<small>287 条</small></b>
+<div class="rail"><div class="band" style="left:8.16875%;width:41.7025%"></div><i class="dot" style="left:20.255%"></i><i class="diamond" style="left:28.760725%"></i></div>
+<strong>28,102</strong><span>31,504</span></div>
+<div class="chartrow"><b>广钢新城<small>327 条</small></b>
+<div class="rail"><div class="band" style="left:42.18125%;width:17.4825%"></div><i class="dot" style="left:49.59%"></i><i class="diamond" style="left:48.288875000000004%"></i></div>
+<strong>39,836</strong><span>39,316</span></div>
+<div class="chartrow"><b>滨江东<small>297 条</small></b>
+<div class="rail"><div class="band" style="left:36.4725%;width:45.345%"></div><i class="dot" style="left:62.6075%"></i><i class="diamond" style="left:65.618425%"></i></div>
+<strong>45,043</strong><span>46,247</span></div>
+</div>
+<p class="insight">棠下的中间一半记录跨约 1.67 万元/平方米，比科学城分散。棠下的均值也更靠近高价一端。</p>
+<details class="numbers"><summary>查看图中数值与面积构成</summary>
+<div class="scroll" tabindex="0"><table><caption>2024 年 · 全部面积</caption><thead><tr><th>板块</th><th>记录数</th><th>下四分位数</th><th>中位数</th><th>上四分位数</th><th>均值</th><th>面积中位数 (㎡)</th></tr></thead>
+<tbody><tr><th>科学城</th><td>477</td><td>25,441</td><td>30,856</td><td>36,456</td><td>30,410.52</td><td>89.42</td></tr><tr><th>棠下</th><td>287</td><td>23,267.5</td><td>28,102</td><td>39,948.5</td><td>31,504.29</td><td>65.84</td></tr><tr><th>广钢新城</th><td>327</td><td>36,872.5</td><td>39,836</td><td>43,865.5</td><td>39,315.55</td><td>98.26</td></tr><tr><th>滨江东</th><td>297</td><td>34,589</td><td>45,043</td><td>52,727</td><td>46,247.37</td><td>84.63</td></tr></tbody></table></div></details>
+</div>
+<div class="plot" id="plot-mid" hidden>
+<div class="graph" role="img" aria-label="2024 年四个板块60 至 100 平方米的单价分布，数值详见下表">
+<div class="chartrow heading"><b>板块</b><span class="ticks"><i style="left:0%">2 万</i><i style="left:25%">3 万</i><i style="left:50%">4 万</i><i style="left:75%">5 万</i><i style="left:100%">6 万</i></span><b>中位数</b><b>均值</b></div>
+<div class="chartrow"><b>科学城<small>244 条</small></b>
+<div class="rail"><div class="band" style="left:13.536875%;width:21.129375%"></div><i class="dot" style="left:23.72625%"></i><i class="diamond" style="left:23.794375%"></i></div>
+<strong>29,490.5</strong><span>29,518</span></div>
+<div class="chartrow"><b>棠下<small>165 条</small></b>
+<div class="rail"><div class="band" style="left:8.745%;width:36.87%"></div><i class="dot" style="left:19.5%"></i><i class="diamond" style="left:25.91255%"></i></div>
+<strong>27,800</strong><span>30,365</span></div>
+<div class="chartrow"><b>广钢新城<small>151 条</small></b>
+<div class="rail"><div class="band" style="left:41.0675%;width:12.085%"></div><i class="dot" style="left:46.33%"></i><i class="diamond" style="left:44.494625%"></i></div>
+<strong>38,532</strong><span>37,798</span></div>
+<div class="chartrow"><b>滨江东<small>153 条</small></b>
+<div class="rail"><div class="band" style="left:31.035%;width:43.4925%"></div><i class="dot" style="left:53.5275%"></i><i class="diamond" style="left:53.570074999999996%"></i></div>
+<strong>41,411</strong><span>41,428</span></div>
+</div>
+<p class="insight">只看 60–100 平方米，棠下的均价仍较高，中位数仍较低。中位数之差缩小到 1,690.5 元/平方米。</p>
+<details class="numbers"><summary>查看图中数值与面积构成</summary>
+<div class="scroll" tabindex="0"><table><caption>2024 年 · 60–100 平方米 (含两端)</caption><thead><tr><th>板块</th><th>记录数</th><th>下四分位数</th><th>中位数</th><th>上四分位数</th><th>均值</th><th>面积中位数 (㎡)</th></tr></thead>
+<tbody><tr><th>科学城</th><td>244</td><td>25,414.75</td><td>29,490.5</td><td>33,866.5</td><td>29,517.75</td><td>86.715</td></tr><tr><th>棠下</th><td>165</td><td>23,498</td><td>27,800</td><td>38,246</td><td>30,365.02</td><td>66.57</td></tr><tr><th>广钢新城</th><td>151</td><td>36,427</td><td>38,532</td><td>41,261</td><td>37,797.85</td><td>85.08</td></tr><tr><th>滨江东</th><td>153</td><td>32,414</td><td>41,411</td><td>49,811</td><td>41,428.03</td><td>79.83</td></tr></tbody></table></div></details>
+</div>
+</div>
+<noscript>当前显示全部面积。运行 Notebook 可查看限定面积的结果。</noscript>
+</div>
+<p class="note">图中每条记录权重相同，均值显示到元。四个板块为教学选例，按平台板块名称分组。两端的价格仍参与计算，青色条只画出第 25 至 75 百分位数。</p>
+</section>
+<section id="data"><h2>来源与变量</h2>
+<p>链家平台展示的历史成交信息里，有人关心一套房花了多少钱，有人关心每平方米花了多少钱。MinjieDING 整理的广州资料覆盖 2018-04-01 至 2025-10-04，涉及 146 个板块。平台展示范围有限，缺少可核验的房源编号，不能据此统计全市成交套数。</p>
+<div class="facts"><div><small>结构化文件</small><b>gzhouse.csv</b></div><div><small>平台记录</small><b>70,300 行 × 26 列</b></div><div><small>分析年度</small><b>2024 年</b></div><div><small>保留的当年记录</small><b>12,974 条</b></div></div>
+<p>本例用结构化表 v01。原工作簿有 22 列，结构化表拆出了户型、面积等字段。专硕教材另有 400 条定向选取的教学记录，本次计算使用全表筛选后的样本。</p>
+<h3>怎样取得数据</h3>
+<p>可先阅读<a href="https://github.com/MinjieDING/Lianjia/blob/53fb81814335d149bb9ac90055604fb05bc983cb/README.md#L140-L162" rel="noopener" target="_blank">来源项目的使用说明 ↗</a>。作者限定学习研究用途，并限制商业使用和大规模再分发。本站不提供原始或整理后的逐条记录。已获许可的课程可向授课教师核对指定版本，其余读者可直接运行<a href="#lab">模拟实验</a>。</p>
+<h3>分析时先认清这几个字段</h3>
+<table class="dictionary"><thead><tr><th>字段</th><th>含义与口径</th></tr></thead><tbody>
+<tr><td><code>source_row</code></td><td>原表行号，用于追溯位置。同一房源可能对应多个行号。</td></tr><tr><td><code>object_type</code></td><td>对象格式。所选的数字室厅格式只是户型文字可识别的标记，不能证明产权用途。</td></tr><tr><td><code>area_sqm</code></td><td>记录中的面积，单位为平方米。缺失时不计算单价。</td></tr><tr><td><code>deal_total_wan</code></td><td>成交总价，单位为万元。挂牌价不参加计算。</td></tr><tr><td><code>deal_unit_yuan</code></td><td>平台展示的成交单价，单位为元/平方米。本例的价格指标。</td></tr><tr><td><code>board_name</code></td><td>平台板块名。按原名分组，不当作法定行政区。</td></tr><tr><td><code>deal_date</code></td><td>成交日期，用于区分参照年 2023 和比较年 2024。</td></tr></tbody></table>
+<details class="more"><summary>其余 19 个字段与版本核对</summary>
+<p>城市、区域标签和小区名称为 <code>city</code>、<code>admin_label</code>、<code>community_name</code>。区域标签沿用源列表，不能替代行政区划。</p>
+<p>户型原文、室数、厅数、朝向、装修、所在楼层类别、总层数、建筑类型、建成年份依次为 <code>layout_text</code>、<code>room_count</code>、<code>hall_count</code>、<code>orientation_set</code>、<code>decoration</code>、<code>floor_category</code>、<code>total_floors</code>、<code>building_type</code>、<code>built_year</code>。</p>
+<p>近地铁标签、挂牌总价 (万元)、成交周期 (天)、成交时房龄 (年)、持有年限标签、满五和满二标签依次为 <code>near_subway_tag</code>、<code>listing_total_wan</code>、<code>deal_cycle_days</code>、<code>age_at_deal_years</code>、<code>holding_label</code>、<code>five_year_tag</code>、<code>two_year_tag</code>。标签未知不等于否。</p>
+<p>指定文件的 SHA-256 为 <code>b20fdace75f3cfee6c9c9b0a8a1ca1b9924894a035cdc3734c32e455dfea4ec6</code>。程序会自动核对。</p></details>
+</section>
+<section id="ch09"><div class="chapterlabel">章末综合案例　/　第 9 章　变量测量与指标构建　·　9.3–9.4</div>
+<h2>每套房权重相同，还是每平方米权重相同？</h2>
+<p>用两套假想住房算一次。一套 50 平方米，总价 200 万元。另一套 100 平方米，总价 300 万元。前者每平方米 4 万元，后者 3 万元。</p>
+<div class="pair"><div><b>每套房等权</b><p>(40,000 + 30,000) ÷ 2</p><strong>35,000 元/平方米</strong></div><div><b>每平方米等权</b><p>5,000,000 ÷ (50 + 100)</p><strong>约 33,333 元/平方米</strong></div></div>
+<p>大户型单价低，按面积加权会拉低平均值。本例要描述一条典型记录，因此每条记录等权，同时报告中位数。按单价排序后，中位数位于中间位置，偶数条时取中间两项的平均值。</p>
+<pre><code>calc = t.deal_total_wan * 10_000 / t.area_sqm
+delta = (calc - t.deal_unit_yuan).abs()</code></pre>
+<p>在去重前的 68,476 条合格记录中，1,007 条的重算值与展示值相差超过 1 元，但没有一条的相对差异超过 1%。总价的显示精度可能造成差异，本例保留展示单价。</p>
+</section>
+<section id="ch11"><div class="chapterlabel">课后习题　/　第 11 章　数据质量与清洗　·　11.3–11.4、11.6–11.7</div>
+<h2>怎样从 70,300 条记录得到分析样本？</h2>
+<p>先看对象，再查计价字段与内容重复。面积为空的 1,818 条恰好全是车位。在排除车位之后，不能再减一次。</p>
+<table class="flow"><thead><tr><th>依次执行的规则</th><th>本步排除</th><th>保留记录</th></tr></thead><tbody>
+<tr><td>读取 26 列结构化表</td><td>—</td><td>70,300</td></tr>
+<tr><td>排除 1,818 条车位和 6 条其他或未知对象</td><td>1,824</td><td>68,476</td></tr>
+<tr><td>面积、总价、单价均有值且为正</td><td>0</td><td>68,476</td></tr>
+<tr><td>除行号外 25 列内容相同，只保留第一行</td><td>944</td><td>67,532</td></tr>
+<tr><td>选取 2024 年作比较，另用 2023 年作参照</td><td>54,558</td><td>12,974</td></tr></tbody></table>
+<p>2024 年有 13,253 条记录通过了对象和正值筛选，判重又减少了 279 条。结果仍按记录计数。不同住房可能有相同的字段值，同一住房也可能多次成交。</p>
+<details class="more"><summary>为什么会看到 982、998 和 944 三个重复数？</summary><p>原工作簿用 22 列比较，完全相同的额外行有 982 条。结构化全表排除行号后比较 25 列，得到 998 条。整理改变了保留的字段与表达方式。在结构化表中先筛选对象及价格条件，再判重才得到本例排除的 944 条。三者的比较字段或样本范围不同。</p></details>
+</section>
+<section id="ch12"><div class="chapterlabel">课后习题　/　第 12 章　数据整合与样本构建　·　12.1–12.2、12.4、12.6</div>
+<h2>给今年的记录添上去年板块的中位数</h2>
+<p>先把 2023 年的 9,712 条记录汇总成 123 行板块表，每个板块只有一个中位数。再以 12,974 条 2024 年记录为左表，按板块名查找。两张表都来自同一份结构化数据。</p>
+<pre><code>ref = previous.groupby("board_name", as_index=False).agg(
+    median_2023=("deal_unit_yuan", "median"))
+joined = current.merge(ref, on="board_name", how="left",
+                       validate="many_to_one", indicator=True)
+assert len(joined) == len(current)</code></pre>
+<div class="joinlab"><h3>换一种连接，保留的记录会变吗？</h3>
+<div class="seg js-only" role="group" aria-label="对照连接方式"><button data-join="left" aria-pressed="true">左连接</button><button data-join="inner" aria-pressed="false">内连接</button></div>
+<div aria-live="polite"><p id="join-left"><strong>12,974 条</strong>都保留。其中 12,186 条有参照，另有 788 条的上年中位数为空。</p>
+<p id="join-inner" hidden><strong>12,186 条</strong>有参照。内连接舍去 788 条，占当年记录的 6.07%。</p></div></div>
+<p>2024 年样本覆盖 133 个板块，其中 12 个在上年样本里找不到同名板块。缺少历史参照的记录依然能说明当年价格。若右表一个板块出现两次，多对一检查会报错，避免同一记录被重复计算。</p>
+</section>
+<section id="ch13"><div class="chapterlabel">章末综合案例　/　第 13 章　探索性数据分析　·　13.2–13.3、13.7</div>
+<h2>为什么棠下的均价高，中位数却低？</h2>
+<p>科学城的 477 条记录中，单价排在中间的那一条是 30,856 元/平方米。棠下的 287 条记录中，中位数是 28,102 元/平方米。若要描述处在中间位置的成交记录，科学城更高。</p>
+<p>棠下的上四分位数为 39,948.5 元/平方米，高于科学城的 36,456 元/平方米。较高的价格能拉高均值，却不一定改变中间那条记录的价格。概括一条典型记录时，要先说明选择哪个指标。</p>
+<div class="focus"><b>把面积限定在 60–100 平方米</b><p>科学城和棠下原来的面积中位数相差 23.58 平方米。限制面积后，两地中位单价仍分别为 29,490.5 和 27,800 元/平方米。四个板块用于作图的记录从 1,388 条减至 713 条。</p><a class="textlink" href="#compare" data-show-mid>在图中核对 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<p>图中四个板块用于展示差异，未按全市抽样。即使面积相近，房龄、楼层、装修和成交月份也可能不同。这里的排序只描述指定样本，无法据此给地段的影响定价。</p>
+</section>
+<section id="lab"><div class="chapterlabel">在线实验　·　Python / Jupyter</div><h2>自己跑一次，核对三处结果</h2>
+<p>没有广州原表也能动手。Notebook 内置独立生成的模拟数据，下载后可断网运行。网页上方展示的是指定广州数据的汇总，模拟记录只用于练习方法。</p>
+<div class="actions"><a class="btn" download href="../files/gzhouse.ipynb">Jupyter Notebook <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a class="btn secondary" href="../files/gzhouse.py" download>Python 脚本 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a class="textlink" href="../files/experiment.zip" download>完整实验包 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div>
+<ol><li>在自己的电脑上用 Jupyter 打开 <code>gzhouse.ipynb</code>，选择 Python 内核。首次使用请先安装下方依赖。</li>
+<li>保留 <code>SOURCE = None</code>，重启内核并运行全部单元。核对「模拟」一列。</li>
+<li>已有使用许可和指定版本时，改为 <code>SOURCE = Path("gzhouse.csv")</code>，在本机重新运行。程序校验版本后再计算。</li></ol>
+<table class="flow"><thead><tr><th>核对项目</th><th>模拟</th><th>广州 v01</th></tr></thead><tbody>
+<tr><td>开始 → 清洗后</td><td>905 → 900</td><td>70,300 → 67,532</td></tr>
+<tr><td>2024 年记录 / 无上年参照</td><td>500 / 100</td><td>12,974 / 788</td></tr>
+<tr><td>前两组单价中位数的次序</td><td>甲区 &gt; 乙区</td><td>科学城 &gt; 棠下</td></tr>
+</tbody></table>
+<details class="more"><summary>安装依赖与命令行运行方法</summary>
+<p>需要 Python 3.10 或更高版本。打开终端，进入文件所在目录。前两行可直接用模拟数据生成汇总和图。</p>
+<pre><code>python -m pip install numpy pandas matplotlib jupyterlab
+python gzhouse.py --json demo.json --plot demo.png
+python -m jupyter lab gzhouse.ipynb</code></pre>
+<p>已有合法取得的固定结构化表时，可另行执行下列命令。请勿向外部服务上传文件。</p>
+<pre><code>python gzhouse.py --source gzhouse.csv --json summary.json</code></pre></details>
+</section>
+<section id="practice"><h2>拓展练习</h2>
+<details class="more"><summary>1. 如果只改判重规则，2024 年多出多少条记录？</summary><p>把去重前后的年份计数并排放置。通过对象和正值筛选的 13,253 条记录，比去重后多 279 条。若想判断这 279 条是否确实为重复展示，还需要可靠的业务编号或其他独立证据。</p></details>
+<details class="more"><summary>2. 一张板块表能不能直接接到另一年的明细上？</summary><p>若参照表一行对应一个板块和月份，同一板块可能有多行。若问题需要年度中位数，应回到上年记录按板块一次汇总。各月中位数的平均值通常不等于全年中位数。</p></details>
+<details class="more"><summary>3. 把面积改为 70–90 平方米，哪个结论更稳？</summary><p>把 Notebook 练习单元中的上下限改成 70 和 90。分别记录样本量、均值和中位数，再对照全部面积时的排序。只用模拟数据时，报告虚拟片区名称。</p></details>
+<p>继续学习第 12 章的样本构建，可在<a href="https://lianxhcn.github.io/data-cases/#guide" target="_blank" rel="noopener">数据分析 · 案例库 ↗</a>中阅读「先买后付与电商盈利」，考虑客户表与订单表如何连接。</p>
+</section>
+<div class="turn"><a href="../index.html#chapters">← 返回章节索引</a><a href="../index.html#datasets">查看其他数据集 →</a></div>
+</article></div>
+</main>
+<footer><div class="wrap"><div><b>《数据分析：从问题到证据》配套数据集</b> <span>试编版</span>
+<p>封面为 AI 辅助绘制的大学生学习场景。数据来源与使用范围见各条目。本站仅供教学与学习使用。</p></div><a href="#top">回到页首 ↑</a></div></footer>
+</body></html>

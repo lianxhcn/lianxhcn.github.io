@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="获得混合办公安排后，离职率变了吗？ 从离职人数换算到离职率，注意分母与百分点。">
+
+<title>携程混合办公实验 | 配套数据集 | 数据分析：从问题到证据</title>
+<link rel="icon" type="image/svg+xml" href="../assets/book.svg">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/study.css">
+<script src="../assets/offline.js" defer></script>
+<script src="../assets/downloads.js" defer></script>
+<script src="../assets/reader.js" defer></script>
+</head>
+<body id="top" class="study">
+<a href="#main" class="skip">跳至正文</a>
+<header><div class="wrap nav">
+<a href="../index.html" class="brand"><img alt="" src="../assets/book.svg" width="41" height="41"><b>数据分析：从问题到证据</b></a>
+<nav aria-label="主导航">
+<a href="../index.html" data-nav="top" >首页</a>
+<a href="../index.html#local" data-nav="local">课堂选读</a>
+<a href="../index.html#chapters" data-nav="chapters">章节索引</a>
+<a href="../index.html#datasets" data-nav="datasets" aria-current="page">数据目录</a>
+<a href="../index.html#labs" data-nav="labs">实验材料</a>
+<a class="external" href="https://lianxhcn.github.io/data-cases/" target="_blank" rel="noopener">数据分析 · 案例库 ↗</a>
+</nav></div></header>
+<main id="main"><div class="learnbanner">
+<div class="wrap">
+<div class="trail"><a href="../index.html">配套数据集</a>　/　<a href="../index.html#datasets">数据目录</a>　/　混合办公</div>
+<div class="learnlead"><div class="learncopy">
+<div class="eyebrow">分组汇总　/　第 7、8、15 章</div>
+<h1>携程混合办公实验</h1>
+<h2>获得混合办公安排后，离职率变了吗？</h2><p>从离职人数换算到离职率，注意分母与百分点。</p>
+<div class="actions"><a class="btn" href="#work">按章节练习 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="textlink" href="../files/hybrid/hybrid.zip" download>下载实验包 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div></div>
+<div class="interactive">
+<div class="graphtop"><b>动手比较</b><small>切换查看结果</small></div>
+<div class="flip" aria-label="切换比较方式"><button type="button" data-choice="0" aria-pressed="true">离职率</button><button type="button" data-choice="1" aria-pressed="false">离职人数</button></div>
+<div aria-live="polite">
+<div class="learnchart " data-chart="0" >
+<div class="learnbar"><span>到岗组</span>
+<div><i style="width:97.0%;left:0%" class="highest"></i></div>
+<b>7.2</b></div>
+<div class="learnbar"><span>混合办公组</span>
+<div><i style="width:64.68327341208696%;left:0%" class=""></i></div>
+<b>4.8</b></div>
+<div class="axis">离职率　/　%</div></div><div class="learnchart " data-chart="1" hidden>
+<div class="learnbar"><span>到岗组</span>
+<div><i style="width:97.0%;left:0%" class="highest"></i></div>
+<b>59</b></div>
+<div class="learnbar"><span>混合办公组</span>
+<div><i style="width:62.474576271186436%;left:0%" class=""></i></div>
+<b>38</b></div>
+<div class="axis">离职人数　/　人</div></div></div></div>
+</div></div></div>
+<div class="wrap studygrid">
+<aside><div class="toc studytoc"><strong>本页导览</strong><a href="#data">来源与变量</a>
+<a href="#ch07">第 7 章　课后习题</a><a href="#ch08">第 8 章　课后习题</a><a href="#ch15">第 15 章　章末综合案例</a><a href="#lab">数据与程序</a><a href="#checks">结果解读</a></div></aside>
+<article class="studytext">
+<section id="data"><div class="kicker">01　数据说明</div><h2>数据从哪里来？</h2>
+<p class="originline">Bloom、Han 与 Liang (2024)，教学版 v02　<span>1,612 名实验参与者</span></p><p>按实验分配汇总离职记录。原始离职表每人一行，本站练习表每组一行。不同匿名表之间没有共同员工键，不能依赖行号拼接。数据与程序分别核对使用条款。</p>
+<div class="sourcelinks"><a href="https://doi.org/10.7910/DVN/6X4ZZL" target="_blank" rel="noopener">原数据与版本 ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">原数据许可 · CC BY 4.0 ↗</a><a href="https://lianxhcn.github.io/dsed-data/cases/hybrid.html" target="_blank" rel="noopener">数据来源说明 ↗</a><a href="https://doi.org/10.1038/s41586-024-07500-2" target="_blank" rel="noopener">来源论文 ↗</a></div>
+<div class="vardict"><div><code>group</code><b>分组</b><span>按获得的办公安排分组，对应原表 treat。</span></div><div><code>participants</code><b>人数</b><span>该组实验参与者人数，作为离职率分母。</span></div><div><code>exits</code><b>离职人数</b><span>原表 attrite_perc 为 0 或 100，原列均值已是百分数。</span></div></div>
+<details class="peek"><summary>预览练习表　2 行</summary>
+<div class="scrolltab" role="region" tabindex="0" aria-label="练习表"><table><thead><tr><th>group</th><th>participants</th><th>exits</th></tr></thead>
+<tbody><tr><td>到岗组</td><td>820</td><td>59</td></tr><tr><td>混合办公组</td><td>792</td><td>38</td></tr></tbody></table></div></details></section>
+<section id="work"><div class="kicker">02　分章练习</div><h2>从问题到证据</h2>
+<section class="workstep" id="ch07">
+<div class="coursetitle"><b>第 7 章　抽样与统计推断</b><em class="type1">课后习题</em></div>
+<h3>离职人数少，离职率一定更低吗？</h3>
+<p>用本组人数作分母，计算混合办公组减去到岗组的离职率差。说明百分比与百分点的区别。</p><details><summary>核对思路</summary><p>38/792 约为 4.80%，59/820 约为 7.20%。前者低约 2.40 个百分点。这和相对于到岗组下降的百分比含义不同。</p></details></section><section class="workstep" id="ch08">
+<div class="coursetitle"><b>第 8 章　重抽样与蒙特卡洛模拟</b><em class="type1">课后习题</em></div>
+<h3>重新分组后会出现多大的差异？</h3>
+<p>在无个体处理效应的教学假设下，把 97 个离职标记随机分配到两个固定大小的组。重复模拟，观察差值分布。</p><details><summary>核对思路</summary><p>附带程序固定两组人数并完全随机重排。比较绝对差不小于观察值的比例。这是简化的分组练习，原研究的推断还要核对实际分配规则。</p></details></section><section class="workstep" id="ch15">
+<div class="coursetitle"><b>第 15 章　因果推断基础</b><em class="type0">章末综合案例</em></div>
+<h3>为什么按最初分配比较离职率？</h3>
+<p>把两组差写成对员工的解释。若改按实际居家天数分组，哪些选择可能影响比较？</p><details><summary>核对思路</summary><p>原分配比较的是获得安排的效果。通勤距离、岗位和个人偏好可能同时影响居家天数与离职，直接比较实际天数回答不了同一问题。</p></details></section></section>
+<section id="lab"><div class="kicker">03　动手复算</div><h2>数据与程序</h2>
+<p>下载实验包并解压，打开 Notebook 从头运行。也可以在命令行执行 <code>python hybrid.py</code>。两种程序都内嵌相同的练习表，只需 Python 3 标准库。</p>
+<div class="filelist">
+<a class="btn" href="../files/hybrid/hybrid.zip" download>完整实验包 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+<a href="../files/hybrid/hybrid.csv" download>练习表 CSV <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a href="../files/hybrid/hybrid.ipynb" download>Jupyter Notebook <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a href="../files/hybrid/hybrid.py" download>Python 脚本 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div>
+<details class="peek"><summary>查看主要计算步骤</summary><pre tabindex="0">rates = [int(r[&#39;exits&#39;])/int(r[&#39;participants&#39;]) for r in data]
+report(&#39;离职率&#39;,&#39;%&#39;,[(r[&#39;group&#39;],100*p) for r,p in zip(data,rates)])
+report(&#39;离职人数&#39;,&#39;人&#39;,[(r[&#39;group&#39;],int(r[&#39;exits&#39;])) for r in data])
+print(&#39;混合办公组减去到岗组，百分点&#39;,round(100*(rates[1]-rates[0]),3))</pre></details></section>
+<section id="checks"><div class="kicker">04　结果解读</div><h2>这些结果能说明什么？</h2>
+<p>在实验参与者中，混合办公组和到岗组的离职率约为 4.80% 和 7.20%。分配到混合办公组的员工，离职率低约 2.40 个百分点。</p><blockquote>答题时说清比较的处理、对象和时期。两组汇总可复算离职率，无法识别实际每周多居家一天的效果。</blockquote>
+<details class="peek"><summary>与程序输出逐项核对</summary><pre tabindex="0">行数 2
+离职率 (%)
+到岗组 7.195
+混合办公组 4.798
+离职人数 (人)
+到岗组 59
+混合办公组 38
+混合办公组减去到岗组，百分点 -2.397
+完全随机重排下，绝对差至少同样大的比例 0.044</pre></details></section>
+<div class="turn"><a href="../index.html#chapters">← 章节索引</a><a href="../asap/index.html">下一项　中文餐厅评论 →</a></div>
+</article></div></main>
+<footer><div class="wrap"><div><b>《数据分析：从问题到证据》配套数据集</b> <span>试编版</span>
+<p>封面为 AI 辅助绘制的大学生学习场景。数据来源与使用范围见各条目。本站仅供教学与学习使用。</p></div><a href="#top">回到页首 ↑</a></div></footer>
+</body></html>

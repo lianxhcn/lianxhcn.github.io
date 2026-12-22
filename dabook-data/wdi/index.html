@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="217 个经济体为什么只画出 197 个点？ 先核对每年的分母。两项指标齐全才能画一个点。">
+
+<title>世界发展指标 (WDI) | 配套数据集 | 数据分析：从问题到证据</title>
+<link rel="icon" type="image/svg+xml" href="../assets/book.svg">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/study.css">
+<script src="../assets/offline.js" defer></script>
+<script src="../assets/downloads.js" defer></script>
+<script src="../assets/reader.js" defer></script>
+</head>
+<body id="top" class="study">
+<a href="#main" class="skip">跳至正文</a>
+<header><div class="wrap nav">
+<a href="../index.html" class="brand"><img alt="" src="../assets/book.svg" width="41" height="41"><b>数据分析：从问题到证据</b></a>
+<nav aria-label="主导航">
+<a href="../index.html" data-nav="top" >首页</a>
+<a href="../index.html#local" data-nav="local">课堂选读</a>
+<a href="../index.html#chapters" data-nav="chapters">章节索引</a>
+<a href="../index.html#datasets" data-nav="datasets" aria-current="page">数据目录</a>
+<a href="../index.html#labs" data-nav="labs">实验材料</a>
+<a class="external" href="https://lianxhcn.github.io/data-cases/" target="_blank" rel="noopener">数据分析 · 案例库 ↗</a>
+</nav></div></header>
+<main id="main"><div class="learnbanner">
+<div class="wrap">
+<div class="trail"><a href="../index.html">配套数据集</a>　/　<a href="../index.html#datasets">数据目录</a>　/　世界发展指标</div>
+<div class="learnlead"><div class="learncopy">
+<div class="eyebrow">逐年汇总　/　第 5、6、10、14、25 章</div>
+<h1>世界发展指标 (WDI)</h1>
+<h2>217 个经济体为什么只画出 197 个点？</h2><p>先核对每年的分母。两项指标齐全才能画一个点。</p>
+<div class="actions"><a class="btn" href="#work">按章节练习 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="textlink" href="../files/wdi/wdi.zip" download>下载实验包 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div></div>
+<div class="interactive">
+<div class="graphtop"><b>动手比较</b><small>切换查看结果</small></div>
+<div class="flip" aria-label="切换比较方式"><button type="button" data-choice="0" aria-pressed="true">两项齐全</button><button type="button" data-choice="1" aria-pressed="false">未能配对</button></div>
+<div aria-live="polite">
+<div class="learnchart " data-chart="0" >
+<div class="learnbar"><span>1990 年</span>
+<div><i style="width:90.63131313131314%;left:0%" class=""></i></div>
+<b>185</b></div>
+<div class="learnbar"><span>2000 年</span>
+<div><i style="width:94.06060606060606%;left:0%" class=""></i></div>
+<b>192</b></div>
+<div class="learnbar"><span>2010 年</span>
+<div><i style="width:97.0%;left:0%" class="highest"></i></div>
+<b>198</b></div>
+<div class="learnbar"><span>2023 年</span>
+<div><i style="width:96.51010101010101%;left:0%" class=""></i></div>
+<b>197</b></div>
+<div class="learnbar"><span>2024 年</span>
+<div><i style="width:95.53030303030303%;left:0%" class=""></i></div>
+<b>195</b></div>
+<div class="axis">两项齐全　/　个</div></div><div class="learnchart " data-chart="1" hidden>
+<div class="learnbar"><span>1990 年</span>
+<div><i style="width:97.0%;left:0%" class="highest"></i></div>
+<b>32</b></div>
+<div class="learnbar"><span>2000 年</span>
+<div><i style="width:75.78125%;left:0%" class=""></i></div>
+<b>25</b></div>
+<div class="learnbar"><span>2010 年</span>
+<div><i style="width:57.59375%;left:0%" class=""></i></div>
+<b>19</b></div>
+<div class="learnbar"><span>2023 年</span>
+<div><i style="width:60.625%;left:0%" class=""></i></div>
+<b>20</b></div>
+<div class="learnbar"><span>2024 年</span>
+<div><i style="width:66.6875%;left:0%" class=""></i></div>
+<b>22</b></div>
+<div class="axis">未能配对　/　个</div></div></div></div>
+</div></div></div>
+<div class="wrap studygrid">
+<aside><div class="toc studytoc"><strong>本页导览</strong><a href="#data">来源与变量</a>
+<a href="#ch05">第 5 章　章末综合案例</a><a href="#ch06">第 6 章　课后习题</a><a href="#ch10">第 10 章　课后习题</a><a href="#ch14">第 14 章　章末综合案例</a><a href="#ch25">第 25 章　选做拓展</a><a href="#lab">数据与程序</a><a href="#checks">结果解读</a></div></aside>
+<article class="studytext">
+<section id="data"><div class="kicker">01　数据说明</div><h2>数据从哪里来？</h2>
+<p class="originline">世界银行，World Development Indicators，教学版 v02　<span>217 个经济体，35 年</span></p><p>原表有 7,595 个经济体年度观测，剔除地区合计行。练习表提供 1990–2024 年逐年覆盖数和两项齐全样本的等权均值。原始指标按来源逐项核对使用条件。</p>
+<div class="sourcelinks"><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">原数据许可 · CC BY 4.0 ↗</a><a href="https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators" target="_blank" rel="noopener">世界银行 WDI ↗</a></div>
+<div class="vardict"><div><code>year</code><b>统计年度</b><span>一个年度占一行。</span></div><div><code>economies</code><b>候选经济体数</b><span>只统计非汇总经济体。</span></div><div><code>paired</code><b>两项均有记录</b><span>人均 GDP 和出生时预期寿命均有值。</span></div><div><code>mean_income</code><b>人均 GDP 的均值</b><span>按购买力平价计算，2021 年不变国际元。</span></div><div><code>mean_life</code><b>预期寿命的均值</b><span>单位为年。每个经济体占相同权重。</span></div></div>
+<details class="peek"><summary>预览练习表　35 行</summary>
+<div class="scrolltab" role="region" tabindex="0" aria-label="练习表"><table><thead><tr><th>year</th><th>economies</th><th>paired</th><th>mean_income</th><th>mean_life</th></tr></thead>
+<tbody><tr><td>1990</td><td>217</td><td>185</td><td>16630.75</td><td>64.81</td></tr><tr><td>1991</td><td>217</td><td>186</td><td>16295.73</td><td>64.86</td></tr><tr><td>1992</td><td>217</td><td>186</td><td>16219.24</td><td>64.88</td></tr><tr><td>1993</td><td>217</td><td>186</td><td>16232.03</td><td>65.07</td></tr><tr><td>1994</td><td>217</td><td>187</td><td>16406.67</td><td>65.21</td></tr><tr><td>1995</td><td>217</td><td>188</td><td>16698.18</td><td>65.6</td></tr><tr><td>1996</td><td>217</td><td>188</td><td>17022.48</td><td>65.87</td></tr><tr><td>1997</td><td>217</td><td>190</td><td>17871.35</td><td>66.17</td></tr><tr><td>1998</td><td>217</td><td>190</td><td>18150.13</td><td>66.35</td></tr><tr><td>1999</td><td>217</td><td>190</td><td>18470.78</td><td>66.63</td></tr><tr><td>2000</td><td>217</td><td>192</td><td>19141.36</td><td>67.02</td></tr><tr><td>2001</td><td>217</td><td>192</td><td>19408.65</td><td>67.35</td></tr><tr><td>2002</td><td>217</td><td>193</td><td>19834.16</td><td>67.68</td></tr><tr><td>2003</td><td>217</td><td>193</td><td>20299.77</td><td>67.96</td></tr><tr><td>2004</td><td>217</td><td>193</td><td>21174.1</td><td>68.29</td></tr><tr><td>2005</td><td>217</td><td>193</td><td>21783.23</td><td>68.62</td></tr><tr><td>2006</td><td>217</td><td>194</td><td>23010.17</td><td>69.0</td></tr><tr><td>2007</td><td>217</td><td>195</td><td>23711.45</td><td>69.36</td></tr><tr><td>2008</td><td>217</td><td>197</td><td>23912.06</td><td>69.76</td></tr><tr><td>2009</td><td>217</td><td>198</td><td>23067.88</td><td>69.97</td></tr><tr><td>2010</td><td>217</td><td>198</td><td>23633.98</td><td>70.4</td></tr><tr><td>2011</td><td>217</td><td>198</td><td>24162.58</td><td>70.75</td></tr><tr><td>2012</td><td>217</td><td>198</td><td>24321.85</td><td>71.12</td></tr><tr><td>2013</td><td>217</td><td>199</td><td>24399.49</td><td>71.38</td></tr><tr><td>2014</td><td>217</td><td>199</td><td>24597.9</td><td>71.6</td></tr><tr><td>2015</td><td>217</td><td>199</td><td>24710.15</td><td>71.85</td></tr><tr><td>2016</td><td>217</td><td>199</td><td>25011.2</td><td>72.11</td></tr><tr><td>2017</td><td>217</td><td>199</td><td>25525.81</td><td>72.29</td></tr><tr><td>2018</td><td>217</td><td>199</td><td>25997.94</td><td>72.59</td></tr><tr><td>2019</td><td>217</td><td>199</td><td>26352.95</td><td>72.72</td></tr><tr><td>2020</td><td>217</td><td>199</td><td>24445.99</td><td>72.18</td></tr><tr><td>2021</td><td>217</td><td>199</td><td>26003.83</td><td>71.47</td></tr><tr><td>2022</td><td>217</td><td>199</td><td>26809.48</td><td>72.79</td></tr><tr><td>2023</td><td>217</td><td>197</td><td>27404.73</td><td>73.47</td></tr><tr><td>2024</td><td>217</td><td>195</td><td>27487.32</td><td>73.66</td></tr></tbody></table></div></details></section>
+<section id="work"><div class="kicker">02　分章练习</div><h2>从问题到证据</h2>
+<section class="workstep" id="ch05">
+<div class="coursetitle"><b>第 5 章　数据可视化</b><em class="type0">章末综合案例</em></div>
+<h3>画散点图以前应先数什么？</h3>
+<p>选择三个年份。横轴为人均 GDP，纵轴为出生时预期寿命。每个年份各能画多少个点？请为图写一句样本说明。</p><details><summary>核对思路</summary><p>1990 年可用 185 个，2010 年 198 个，2023 年 197 个。若只报告 217 个经济体，读者就无法判断图中有多少个有效点。</p></details></section><section class="workstep" id="ch06">
+<div class="coursetitle"><b>第 6 章　分析报告与数据看板</b><em class="type1">课后习题</em></div>
+<h3>如何用一页图表报告解释样本变化？</h3>
+<p>画出各年缺少有效配对的经济体数，图下写明数据来源、单位和样本变化的影响。</p><details><summary>核对思路</summary><p>缺口从 1990 年的 32 个变为 2023 年的 20 个。两个年份的样本成员可能不同，不能仅凭数量说明哪些经济体连续入样。</p></details></section><section class="workstep" id="ch10">
+<div class="coursetitle"><b>第 10 章　数据获取、数据库与 SQL</b><em class="type1">课后习题</em></div>
+<h3>从数据源取回哪两个指标？</h3>
+<p class="needdata">需另取经济体年度指标　<a href="#data">查看获取说明 ↑</a></p><p>查找人均 GDP 和出生时预期寿命。写下指标代码、价格基期和单位。用经济体代码与年份连接两表，排除汇总项。</p><details><summary>核对思路</summary><p>核对 NY.GDP.PCAP.PP.KD 与 SP.DYN.LE00.IN。现行下载版可能修订历史数据，记录提取日期与版本，再比较覆盖数。</p></details></section><section class="workstep" id="ch14">
+<div class="coursetitle"><b>第 14 章　回归分析</b><em class="type0">章末综合案例</em></div>
+<h3>收入较高的经济体，预期寿命也更长吗？</h3>
+<p class="needdata">需另取经济体年度指标　<a href="#data">查看获取说明 ↑</a></p><p>从来源取得经济体年度表。先比较 2023 年不同经济体，再利用多年数据加入经济体固定效应。两次回归分别利用哪些差异？</p><details><summary>核对思路</summary><p>横截面利用经济体之间的差异。加入经济体固定效应后利用同一经济体历年变化。若再控制年份效应，还会扣除共同年度变化。两者都不能单凭回归证明因果关系。</p></details></section><section class="workstep" id="ch25">
+<div class="coursetitle"><b>第 25 章　数据分析综合实践</b><em class="type2">选做拓展</em></div>
+<h3>把中国放到不同参照组中比较</h3>
+<p class="needdata">需另取经济体年度指标　<a href="#data">查看获取说明 ↑</a></p><p>从原始指标中选取中国与若干经济体。说明选取依据，画出共同年份的轨迹。另一组更换参照组后复核结论。</p><details><summary>核对思路</summary><p>提交程序、选择规则和一页报告。先固定样本年份，再更换比较对象，分别记录结论对两种选择有多敏感。</p></details></section></section>
+<section id="lab"><div class="kicker">03　动手复算</div><h2>数据与程序</h2>
+<p>下载实验包并解压，打开 Notebook 从头运行。也可以在命令行执行 <code>python wdi.py</code>。两种程序都内嵌相同的练习表，只需 Python 3 标准库。</p>
+<div class="filelist">
+<a class="btn" href="../files/wdi/wdi.zip" download>完整实验包 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+<a href="../files/wdi/wdi.csv" download>练习表 CSV <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a href="../files/wdi/wdi.ipynb" download>Jupyter Notebook <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a href="../files/wdi/wdi.py" download>Python 脚本 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div>
+<details class="peek"><summary>查看主要计算步骤</summary><pre tabindex="0">chosen = [r for r in data if int(r[&#39;year&#39;]) in [1990,2000,2010,2023,2024]]
+report(&#39;两项齐全&#39;,&#39;个&#39;,[(r[&#39;year&#39;]+&#39; 年&#39;,int(r[&#39;paired&#39;])) for r in chosen])
+report(&#39;未能配对&#39;,&#39;个&#39;,[(r[&#39;year&#39;]+&#39; 年&#39;,int(r[&#39;economies&#39;])-int(r[&#39;paired&#39;])) for r in chosen])
+print(&#39;2023 年两项齐全样本的等权均值&#39;)
+print(next(r for r in data if r[&#39;year&#39;]==&#39;2023&#39;))</pre></details></section>
+<section id="checks"><div class="kicker">04　结果解读</div><h2>这些结果能说明什么？</h2>
+<p>2023 年 217 个经济体中，197 个同时报告两项指标，20 个缺少人均 GDP。样本数从 2010 年的 198 个变成 197 个，不能推断只有一个经济体退出。</p><blockquote>网站小表适合检查覆盖范围。第 14、25 章须另取经济体年度原表，年度均值不能代替面板。</blockquote>
+<details class="peek"><summary>与程序输出逐项核对</summary><pre tabindex="0">行数 35
+两项齐全 (个)
+1990 年 185
+2000 年 192
+2010 年 198
+2023 年 197
+2024 年 195
+未能配对 (个)
+1990 年 32
+2000 年 25
+2010 年 19
+2023 年 20
+2024 年 22
+2023 年两项齐全样本的等权均值
+{&#39;year&#39;: &#39;2023&#39;, &#39;economies&#39;: &#39;217&#39;, &#39;paired&#39;: &#39;197&#39;, &#39;mean_income&#39;: &#39;27404.73&#39;, &#39;mean_life&#39;: &#39;73.47&#39;}</pre></details></section>
+<div class="turn"><a href="../index.html#chapters">← 章节索引</a><a href="../gzhouse/index.html">下一项　广州住房 →</a></div>
+</article></div></main>
+<footer><div class="wrap"><div><b>《数据分析：从问题到证据》配套数据集</b> <span>试编版</span>
+<p>封面为 AI 辅助绘制的大学生学习场景。数据来源与使用范围见各条目。本站仅供教学与学习使用。</p></div><a href="#top">回到页首 ↑</a></div></footer>
+</body></html>

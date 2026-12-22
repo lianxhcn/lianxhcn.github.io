@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="少漏报一位客户，会多出几次误报？ 误报成本固定为 1，比较同一批客户在不同代价设定下的总损失。">
+
+<title>台湾地区信用卡次月违约 | 配套数据集 | 数据分析：从问题到证据</title>
+<link rel="icon" type="image/svg+xml" href="../assets/book.svg">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/study.css">
+<script src="../assets/offline.js" defer></script>
+<script src="../assets/downloads.js" defer></script>
+<script src="../assets/reader.js" defer></script>
+</head>
+<body id="top" class="study">
+<a href="#main" class="skip">跳至正文</a>
+<header><div class="wrap nav">
+<a href="../index.html" class="brand"><img alt="" src="../assets/book.svg" width="41" height="41"><b>数据分析：从问题到证据</b></a>
+<nav aria-label="主导航">
+<a href="../index.html" data-nav="top" >首页</a>
+<a href="../index.html#local" data-nav="local">课堂选读</a>
+<a href="../index.html#chapters" data-nav="chapters">章节索引</a>
+<a href="../index.html#datasets" data-nav="datasets" aria-current="page">数据目录</a>
+<a href="../index.html#labs" data-nav="labs">实验材料</a>
+<a class="external" href="https://lianxhcn.github.io/data-cases/" target="_blank" rel="noopener">数据分析 · 案例库 ↗</a>
+</nav></div></header>
+<main id="main"><div class="learnbanner">
+<div class="wrap">
+<div class="trail"><a href="../index.html">配套数据集</a>　/　<a href="../index.html#datasets">数据目录</a>　/　信用卡违约</div>
+<div class="learnlead"><div class="learncopy">
+<div class="eyebrow">评估汇总　/　第 4、17、18 章</div>
+<h1>台湾地区信用卡次月违约</h1>
+<h2>少漏报一位客户，会多出几次误报？</h2><p>误报成本固定为 1，比较同一批客户在不同代价设定下的总损失。</p>
+<div class="actions"><a class="btn" href="#work">按章节练习 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="textlink" href="../files/credit/credit.zip" download>下载实验包 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div></div>
+<div class="interactive">
+<div class="graphtop"><b>动手比较</b><small>切换查看结果</small></div>
+<div class="flip" aria-label="切换比较方式"><button type="button" data-choice="0" aria-pressed="true">漏报代价 1</button><button type="button" data-choice="1" aria-pressed="false">漏报代价 5</button></div>
+<div aria-live="polite">
+<div class="learnchart " data-chart="0" >
+<div class="learnbar"><span>阈值 0.50</span>
+<div><i style="width:61.31457345971564%;left:0%" class=""></i></div>
+<b>1,067</b></div>
+<div class="learnbar"><span>阈值 0.18</span>
+<div><i style="width:97.0%;left:0%" class=""></i></div>
+<b>1,688</b></div>
+<div class="axis">漏报代价 1　/　点　数值越小越好</div></div><div class="learnchart " data-chart="1" hidden>
+<div class="learnbar"><span>阈值 0.50</span>
+<div><i style="width:97.0%;left:0%" class=""></i></div>
+<b>4,459</b></div>
+<div class="learnbar"><span>阈值 0.18</span>
+<div><i style="width:75.4420273603947%;left:0%" class=""></i></div>
+<b>3,468</b></div>
+<div class="axis">漏报代价 5　/　点　数值越小越好</div></div></div></div>
+</div></div></div>
+<div class="wrap studygrid">
+<aside><div class="toc studytoc"><strong>本页导览</strong><a href="#data">来源与变量</a>
+<a href="#ch04">第 4 章　课后习题</a><a href="#ch17">第 17 章　课后习题</a><a href="#ch18">第 18 章　章末综合案例</a><a href="#lab">数据与程序</a><a href="#checks">结果解读</a></div></aside>
+<article class="studytext">
+<section id="data"><div class="kicker">01　数据说明</div><h2>数据从哪里来？</h2>
+<p class="originline">Yeh，UCI 350，2005 年历史样本　<span>30,000 名历史客户</span></p><p>原表以客户为单位，6,636 人次月违约。按 18,000、6,000、6,000 划分训练、验证和独立评估样本。练习使用同一批评估客户的 Logit 结果。原数据标注 CC BY 4.0。</p>
+<div class="sourcelinks"><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">原数据许可 · CC BY 4.0 ↗</a><a href="https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients" target="_blank" rel="noopener">UCI 数据 ↗</a></div>
+<div class="vardict"><div><code>threshold</code><b>预警阈值</b><span>0.50 为固定阈值，0.18 为验证集按题设代价选定。</span></div><div><code>fp</code><b>误报人数</b><span>实际未违约，模型发出预警。</span></div><div><code>fn</code><b>漏报人数</b><span>实际违约，模型没有预警。</span></div><div><code>n</code><b>评估样本量</b><span>每个阈值使用同一批 6,000 人。</span></div></div>
+<details class="peek"><summary>预览练习表　2 行</summary>
+<div class="scrolltab" role="region" tabindex="0" aria-label="练习表"><table><thead><tr><th>threshold</th><th>fp</th><th>fn</th><th>n</th></tr></thead>
+<tbody><tr><td>0.5</td><td>219</td><td>848</td><td>6000</td></tr><tr><td>0.18</td><td>1243</td><td>445</td><td>6000</td></tr></tbody></table></div></details></section>
+<section id="work"><div class="kicker">02　分章练习</div><h2>从问题到证据</h2>
+<section class="workstep" id="ch04">
+<div class="coursetitle"><b>第 4 章　概率与统计基础</b><em class="type1">课后习题</em></div>
+<h3>随机抽一位客户，次月违约的比例是多少？</h3>
+<p>先用 6,636 和 30,000 算全样本违约比例。要回答某种还款状态下的违约风险，还需要什么？</p><details><summary>核对思路</summary><p>全样本比例为 22.12%。条件比例要用该还款状态下的客户人数作分母，分子为其中次月违约的人数。</p></details></section><section class="workstep" id="ch17">
+<div class="coursetitle"><b>第 17 章　机器学习基础</b><em class="type1">课后习题</em></div>
+<h3>怎样避免用评估集选阈值？</h3>
+<p>写出训练、验证、评估三个环节的用途。用上游样本分层划分时，再核对客户是否重叠。</p><details><summary>核对思路</summary><p>训练集拟合，验证集选阈值，冻结后再比较评估结果。分层只能让比例相近，不能证明样本互不重叠。</p></details></section><section class="workstep" id="ch18">
+<div class="coursetitle"><b>第 18 章　分类与概率预测</b><em class="type0">章末综合案例</em></div>
+<h3>选哪个预警阈值更合适？</h3>
+<p>误报代价为 1，漏报代价分别设为 1 和 5。用相同评估样本比较两个既定阈值，解释结论为何变化。</p><details><summary>核对思路</summary><p>从 0.50 降至 0.18 时少漏报 403 人，多误报 1,024 人。两种错误等价时 0.50 损失较低，漏报代价为 5 时 0.18 损失较低。</p></details></section></section>
+<section id="lab"><div class="kicker">03　动手复算</div><h2>数据与程序</h2>
+<p>下载实验包并解压，打开 Notebook 从头运行。也可以在命令行执行 <code>python credit.py</code>。两种程序都内嵌相同的练习表，只需 Python 3 标准库。</p>
+<div class="filelist">
+<a class="btn" href="../files/credit/credit.zip" download>完整实验包 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+<a href="../files/credit/credit.csv" download>练习表 CSV <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a href="../files/credit/credit.ipynb" download>Jupyter Notebook <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a href="../files/credit/credit.py" download>Python 脚本 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div>
+<details class="peek"><summary>查看主要计算步骤</summary><pre tabindex="0">for penalty in [1,5]:
+    values = []
+    for r in data:
+        loss = int(r[&#39;fp&#39;]) + penalty*int(r[&#39;fn&#39;])
+        values.append((&#39;阈值 &#39;+format(float(r[&#39;threshold&#39;]),&#39;.2f&#39;),loss))
+    report(&#39;漏报代价 &#39;+str(penalty),&#39;点&#39;,values)
+print(&#39;原始错误计数&#39;,data)</pre></details></section>
+<section id="checks"><div class="kicker">04　结果解读</div><h2>这些结果能说明什么？</h2>
+<p>误报和漏报各计 1 点时，两个阈值的总损失分别为 1,067 和 1,688 点。漏报改计 5 点后，总损失变为 4,459 和 3,468 点，两个方案的次序对调。</p><blockquote>阈值取自历史教学试验。更改代价只是在比较两项既定方案，并未对新情境重新寻找最优阈值。</blockquote>
+<details class="peek"><summary>与程序输出逐项核对</summary><pre tabindex="0">行数 2
+漏报代价 1 (点)
+阈值 0.50 1067
+阈值 0.18 1688
+漏报代价 5 (点)
+阈值 0.50 4459
+阈值 0.18 3468
+原始错误计数 [{&#39;threshold&#39;: &#39;0.5&#39;, &#39;fp&#39;: &#39;219&#39;, &#39;fn&#39;: &#39;848&#39;, &#39;n&#39;: &#39;6000&#39;}, {&#39;threshold&#39;: &#39;0.18&#39;, &#39;fp&#39;: &#39;1243&#39;, &#39;fn&#39;: &#39;445&#39;, &#39;n&#39;: &#39;6000&#39;}]</pre></details></section>
+<div class="turn"><a href="../index.html#chapters">← 章节索引</a><a href="../capital/index.html">下一项　共享单车 →</a></div>
+</article></div></main>
+<footer><div class="wrap"><div><b>《数据分析：从问题到证据》配套数据集</b> <span>试编版</span>
+<p>封面为 AI 辅助绘制的大学生学习场景。数据来源与使用范围见各条目。本站仅供教学与学习使用。</p></div><a href="#top">回到页首 ↑</a></div></footer>
+</body></html>

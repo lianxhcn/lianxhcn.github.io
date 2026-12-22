@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="哪种咖啡卖得最好？ 先按商品名汇总，再换一个衡量标准。图中只列前五名。">
+
+<title>自动售货机咖啡交易 | 配套数据集 | 数据分析：从问题到证据</title>
+<link rel="icon" type="image/svg+xml" href="../assets/book.svg">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/study.css">
+<script src="../assets/offline.js" defer></script>
+<script src="../assets/downloads.js" defer></script>
+<script src="../assets/reader.js" defer></script>
+</head>
+<body id="top" class="study">
+<a href="#main" class="skip">跳至正文</a>
+<header><div class="wrap nav">
+<a href="../index.html" class="brand"><img alt="" src="../assets/book.svg" width="41" height="41"><b>数据分析：从问题到证据</b></a>
+<nav aria-label="主导航">
+<a href="../index.html" data-nav="top" >首页</a>
+<a href="../index.html#local" data-nav="local">课堂选读</a>
+<a href="../index.html#chapters" data-nav="chapters">章节索引</a>
+<a href="../index.html#datasets" data-nav="datasets" aria-current="page">数据目录</a>
+<a href="../index.html#labs" data-nav="labs">实验材料</a>
+<a class="external" href="https://lianxhcn.github.io/data-cases/" target="_blank" rel="noopener">数据分析 · 案例库 ↗</a>
+</nav></div></header>
+<main id="main"><div class="learnbanner">
+<div class="wrap">
+<div class="trail"><a href="../index.html">配套数据集</a>　/　<a href="../index.html#datasets">数据目录</a>　/　咖啡交易</div>
+<div class="learnlead"><div class="learncopy">
+<div class="eyebrow">交易汇总　/　第 1、3、9、22 章</div>
+<h1>自动售货机咖啡交易</h1>
+<h2>哪种咖啡卖得最好？</h2><p>先按商品名汇总，再换一个衡量标准。图中只列前五名。</p>
+<div class="actions"><a class="btn" href="#work">按章节练习 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="textlink" href="../files/coffee/coffee.zip" download>下载实验包 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div></div>
+<div class="interactive">
+<div class="graphtop"><b>动手比较</b><small>切换查看结果</small></div>
+<div class="flip" aria-label="切换比较方式"><button type="button" data-choice="0" aria-pressed="true">交易笔数</button><button type="button" data-choice="1" aria-pressed="false">销售金额</button></div>
+<div aria-live="polite">
+<div class="learnchart " data-chart="0" >
+<div class="learnbar"><span>加奶美式</span>
+<div><i style="width:97.0%;left:0%" class="highest"></i></div>
+<b>824</b></div>
+<div class="learnbar"><span>拿铁</span>
+<div><i style="width:94.88106796116504%;left:0%" class=""></i></div>
+<b>806</b></div>
+<div class="learnbar"><span>美式</span>
+<div><i style="width:69.80703883495146%;left:0%" class=""></i></div>
+<b>593</b></div>
+<div class="learnbar"><span>卡布奇诺</span>
+<div><i style="width:60.86043689320388%;left:0%" class=""></i></div>
+<b>517</b></div>
+<div class="learnbar"><span>科尔塔多</span>
+<div><i style="width:34.37378640776699%;left:0%" class=""></i></div>
+<b>292</b></div>
+<div class="axis">交易笔数　/　笔</div></div><div class="learnchart " data-chart="1" hidden>
+<div class="learnbar"><span>拿铁</span>
+<div><i style="width:97.0%;left:0%" class="highest"></i></div>
+<b>28,658.3</b></div>
+<div class="learnbar"><span>加奶美式</span>
+<div><i style="width:85.52861265322785%;left:0%" class=""></i></div>
+<b>25,269.12</b></div>
+<div class="learnbar"><span>卡布奇诺</span>
+<div><i style="width:62.66497245126194%;left:0%" class=""></i></div>
+<b>18,514.14</b></div>
+<div class="learnbar"><span>美式</span>
+<div><i style="width:52.250629660517205%;left:0%" class=""></i></div>
+<b>15,437.26</b></div>
+<div class="learnbar"><span>热巧克力</span>
+<div><i style="width:34.43081480757756%;left:0%" class=""></i></div>
+<b>10,172.46</b></div>
+<div class="axis">销售金额　/　UAH</div></div></div></div>
+</div></div></div>
+<div class="wrap studygrid">
+<aside><div class="toc studytoc"><strong>本页导览</strong><a href="#data">来源与变量</a>
+<a href="#ch01">第 1 章　章末综合案例</a><a href="#ch03">第 3 章　课后习题</a><a href="#ch09">第 9 章　课后习题</a><a href="#ch22">第 22 章　课后习题</a><a href="#lab">数据与程序</a><a href="#checks">结果解读</a></div></aside>
+<article class="studytext">
+<section id="data"><div class="kicker">01　数据说明</div><h2>数据从哪里来？</h2>
+<p class="originline">Isaienkov，Coffee Sales，Kaggle v21　<span>3,898 笔交易</span></p><p>两台自动售货机的交易记录。站内提供按原商品名汇总的 34 行小表，以及机器 1 的两种饮品日表。汇总不含卡号。原项目标注 CC0。</p>
+<div class="sourcelinks"><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">原数据许可 · CC0 1.0 ↗</a><a href="https://www.kaggle.com/datasets/ihelon/coffee-sales/data" target="_blank" rel="noopener">Coffee Sales 数据页 ↗</a></div>
+<div class="vardict"><div><code>coffee_name</code><b>原商品名</b><span>保留大小写，先核实再合并。</span></div><div><code>transactions</code><b>交易笔数</b><span>一个商品名下的记录行数，不能直接当作杯数。</span></div><div><code>amount_uah</code><b>销售金额</b><span>按商品合计，单位为乌克兰格里夫纳。</span></div><div><code>date</code><b>交易日</b><span>日表只列机器 1 有交易的日期。未出现的日期按缺失处理。</span></div></div>
+<details class="peek"><summary>预览练习表　34 行</summary>
+<div class="scrolltab" role="region" tabindex="0" aria-label="练习表"><table><thead><tr><th>coffee_name</th><th>transactions</th><th>amount_uah</th></tr></thead>
+<tbody><tr><td>Americano</td><td>593</td><td>15437.26</td></tr><tr><td>Americano with Milk</td><td>824</td><td>25269.12</td></tr><tr><td>Americano with milk</td><td>44</td><td>1100.00</td></tr><tr><td>Cappuccino</td><td>517</td><td>18514.14</td></tr><tr><td>Caramel</td><td>1</td><td>22.00</td></tr><tr><td>Caramel coffee</td><td>2</td><td>56.00</td></tr><tr><td>Caramel with Irish whiskey</td><td>8</td><td>224.00</td></tr><tr><td>Caramel with chocolate</td><td>4</td><td>112.00</td></tr><tr><td>Caramel with milk</td><td>3</td><td>75.00</td></tr><tr><td>Chocolate</td><td>1</td><td>25.00</td></tr><tr><td>Chocolate with coffee</td><td>5</td><td>150.00</td></tr><tr><td>Chocolate with milk</td><td>12</td><td>324.00</td></tr><tr><td>Cocoa</td><td>243</td><td>8678.16</td></tr><tr><td>Coffee with Irish whiskey</td><td>16</td><td>464.00</td></tr><tr><td>Coffee with chocolate</td><td>1</td><td>28.00</td></tr><tr><td>Cortado</td><td>292</td><td>7534.86</td></tr><tr><td>Double Irish whiskey</td><td>12</td><td>336.00</td></tr><tr><td>Double chocolate</td><td>1</td><td>25.00</td></tr><tr><td>Double espresso</td><td>1</td><td>27.00</td></tr><tr><td>Double espresso with milk</td><td>2</td><td>64.00</td></tr><tr><td>Double ristretto</td><td>1</td><td>27.00</td></tr><tr><td>Double vanilla</td><td>2</td><td>47.00</td></tr><tr><td>Espresso</td><td>152</td><td>3187.28</td></tr><tr><td>Hot Chocolate</td><td>282</td><td>10172.46</td></tr><tr><td>Hot milkshake</td><td>1</td><td>30.00</td></tr><tr><td>Irish whiskey</td><td>21</td><td>525.00</td></tr><tr><td>Irish whiskey with milk</td><td>15</td><td>405.00</td></tr><tr><td>Irish with chocolate</td><td>5</td><td>135.00</td></tr><tr><td>Latte</td><td>806</td><td>28658.30</td></tr><tr><td>Mochaccino</td><td>5</td><td>150.00</td></tr><tr><td>Super chocolate</td><td>6</td><td>168.00</td></tr><tr><td>Tea</td><td>16</td><td>240.00</td></tr><tr><td>Vanilla coffee</td><td>1</td><td>27.00</td></tr><tr><td>Vanilla with Irish whiskey</td><td>3</td><td>84.00</td></tr></tbody></table></div></details></section>
+<section id="work"><div class="kicker">02　分章练习</div><h2>从问题到证据</h2>
+<section class="workstep" id="ch01">
+<div class="coursetitle"><b>第 1 章　数据分析：从问题到证据</b><em class="type0">章末综合案例</em></div>
+<h3>饮品菜单上，哪一种应当排在第一位？</h3>
+<p>分别替想知道顾客点单频率和想了解营业收入的经营者做一张排行榜。说说还缺哪一项信息才能比较利润。</p><details><summary>核对思路</summary><p>按原名，加奶美式 824 笔居首。拿铁为 806 笔，销售额 28,658.30 居首。估算利润还需要采购、损耗等成本资料。</p></details></section><section class="workstep" id="ch03">
+<div class="coursetitle"><b>第 3 章　Python 与 Notebook 基础</b><em class="type1">课后习题</em></div>
+<h3>如何核验分组汇总？</h3>
+<p>读取商品汇总表，按金额从高到低排序。挑一种饮品，用总金额除以笔数，手算核对程序。</p><details><summary>核对思路</summary><p>34 行合计 3,898 笔。拿铁平均每笔约 35.56 格里夫纳。若得到约 34 笔，请检查是否误数了商品行。</p></details></section><section class="workstep" id="ch09">
+<div class="coursetitle"><b>第 9 章　变量测量与指标构建</b><em class="type1">课后习题</em></div>
+<h3>只有大小写不同的商品能合并吗？</h3>
+<p>把两个奶美式标签暂时合并，比较笔数。再解释两台机器日均收入的分母该怎样选。</p><details><summary>核对思路</summary><p>合并后是 868 笔。合并之前应核对产品定义与机器来源。算营业日日均值还需营业日历，缺记录不一定等于零销售。</p></details></section><section class="workstep" id="ch22">
+<div class="coursetitle"><b>第 22 章　时间序列分析与预测</b><em class="type1">课后习题</em></div>
+<h3>周日晚怎样安排下一周的备料？</h3>
+<p>用随附日表，对比近 28 天日均与近四周同星期几均值。周日一次预测七天，用两种方法共有的日期评分。</p><details><summary>核对思路</summary><p>附带程序对两种饮品在同一批 49 天上计算平均绝对误差。要评价周日的计划，不可使用周一实绩修订周二的预测。</p></details></section></section>
+<section id="lab"><div class="kicker">03　动手复算</div><h2>数据与程序</h2>
+<p>下载实验包并解压，打开 Notebook 从头运行。也可以在命令行执行 <code>python coffee.py</code>。两种程序都内嵌相同的练习表，只需 Python 3 标准库。</p>
+<div class="filelist">
+<a class="btn" href="../files/coffee/coffee.zip" download>完整实验包 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+<a href="../files/coffee/coffee.csv" download>练习表 CSV <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a href="../files/coffee/coffee.ipynb" download>Jupyter Notebook <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a href="../files/coffee/coffee.py" download>Python 脚本 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a download href="../files/coffee/daily.csv">日表 CSV <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div>
+<details class="peek"><summary>查看主要计算步骤</summary><pre tabindex="0">from decimal import Decimal
+labels = {&#39;Americano with Milk&#39;:&#39;加奶美式&#39;,&#39;Latte&#39;:&#39;拿铁&#39;,&#39;Cappuccino&#39;:&#39;卡布奇诺&#39;,
+          &#39;Cocoa&#39;:&#39;可可&#39;,&#39;Hot Chocolate&#39;:&#39;热巧克力&#39;,&#39;Americano&#39;:&#39;美式&#39;,&#39;Cortado&#39;:&#39;科尔塔多&#39;}
+print(&#39;交易笔数合计&#39;,sum(int(r[&#39;transactions&#39;]) for r in data))
+for key, name, unit in [(&#39;transactions&#39;,&#39;交易笔数&#39;,&#39;笔&#39;),(&#39;amount_uah&#39;,&#39;销售金额&#39;,&#39;UAH&#39;)]:
+    top = sorted(data,key=lambda r: Decimal(r[key]),reverse=True)[:5]
+    values = [(labels.get(r[&#39;coffee_name&#39;],r[&#39;coffee_name&#39;]),float(r[key])) for r in top]
+    report(name, unit, values)</pre></details></section>
+<section id="checks"><div class="kicker">04　结果解读</div><h2>这些结果能说明什么？</h2>
+<p>按原标签，加奶美式比拿铁多 18 笔，销售额却少 3,389.18 格里夫纳。整周备料时，按同星期几预测对拿铁的误差更小，对加奶美式却更大。</p><blockquote>按商品名保留原标签。要从笔数推算备料量，需要另外说明每笔杯数和每杯配方。</blockquote>
+<details class="peek"><summary>与程序输出逐项核对</summary><pre tabindex="0">行数 34
+交易笔数合计 3898
+交易笔数 (笔)
+加奶美式 824.0
+拿铁 806.0
+美式 593.0
+卡布奇诺 517.0
+科尔塔多 292.0
+销售金额 (UAH)
+拿铁 28658.3
+加奶美式 25269.12
+卡布奇诺 18514.14
+美式 15437.26
+热巧克力 10172.46
+共同评分天数 49
+latte 近 28 天日均与同星期几均值的平均绝对误差 [1.356, 1.16]
+milk_americano 近 28 天日均与同星期几均值的平均绝对误差 [1.354, 1.514]</pre></details></section>
+<div class="turn"><a href="../index.html#chapters">← 章节索引</a><a href="../wdi/index.html">下一项　世界发展指标 →</a></div>
+</article></div></main>
+<footer><div class="wrap"><div><b>《数据分析：从问题到证据》配套数据集</b> <span>试编版</span>
+<p>封面为 AI 辅助绘制的大学生学习场景。数据来源与使用范围见各条目。本站仅供教学与学习使用。</p></div><a href="#top">回到页首 ↑</a></div></footer>
+</body></html>

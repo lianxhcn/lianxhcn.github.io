@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="连接两张财务报表，为什么多出了几行？ 把资产表作为左表，比较三种连接方式。表内只有两家虚构企业。">
+
+<title>国泰安迷你数据库 | 配套数据集 | 数据分析：从问题到证据</title>
+<link rel="icon" type="image/svg+xml" href="../assets/book.svg">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/study.css">
+<script src="../assets/offline.js" defer></script>
+<script src="../assets/downloads.js" defer></script>
+<script src="../assets/reader.js" defer></script>
+</head>
+<body id="top" class="study">
+<a href="#main" class="skip">跳至正文</a>
+<header><div class="wrap nav">
+<a href="../index.html" class="brand"><img alt="" src="../assets/book.svg" width="41" height="41"><b>数据分析：从问题到证据</b></a>
+<nav aria-label="主导航">
+<a href="../index.html" data-nav="top" >首页</a>
+<a href="../index.html#local" data-nav="local">课堂选读</a>
+<a href="../index.html#chapters" data-nav="chapters">章节索引</a>
+<a href="../index.html#datasets" data-nav="datasets" aria-current="page">数据目录</a>
+<a href="../index.html#labs" data-nav="labs">实验材料</a>
+<a class="external" href="https://lianxhcn.github.io/data-cases/" target="_blank" rel="noopener">数据分析 · 案例库 ↗</a>
+</nav></div></header>
+<main id="main"><div class="learnbanner">
+<div class="wrap">
+<div class="trail"><a href="../index.html">配套数据集</a>　/　<a href="../index.html#datasets">数据目录</a>　/　上市公司财务</div>
+<div class="learnlead"><div class="learncopy">
+<div class="eyebrow">自编小表　/　第 10、12、14、21 章</div>
+<h1>国泰安迷你数据库</h1>
+<h2>连接两张财务报表，为什么多出了几行？</h2><p>把资产表作为左表，比较三种连接方式。表内只有两家虚构企业。</p>
+<div class="actions"><a class="btn" href="#work">按章节练习 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="textlink" href="../files/csmar/csmar.zip" download>下载实验包 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div></div>
+<div class="interactive">
+<div class="graphtop"><b>动手比较</b><small>切换查看结果</small></div>
+<div class="flip" aria-label="切换比较方式"><button type="button" data-choice="0" aria-pressed="true">只用代码</button><button type="button" data-choice="1" aria-pressed="false">加报表日</button><button type="button" data-choice="2" aria-pressed="false">再加类型</button></div>
+<div aria-live="polite">
+<div class="learnchart " data-chart="0" >
+<div class="learnbar"><span>资产记录</span>
+<div><i style="width:41.57142857142857%;left:0%" class=""></i></div>
+<b>3</b></div>
+<div class="learnbar"><span>匹配结果</span>
+<div><i style="width:97.0%;left:0%" class=""></i></div>
+<b>7</b></div>
+<div class="learnbar"><span>日期或类型不符</span>
+<div><i style="width:55.42857142857142%;left:0%" class=""></i></div>
+<b>4</b></div>
+<div class="axis">只用代码　/　行</div></div><div class="learnchart " data-chart="1" hidden>
+<div class="learnbar"><span>资产记录</span>
+<div><i style="width:72.75%;left:0%" class=""></i></div>
+<b>3</b></div>
+<div class="learnbar"><span>匹配结果</span>
+<div><i style="width:97.0%;left:0%" class=""></i></div>
+<b>4</b></div>
+<div class="learnbar"><span>日期或类型不符</span>
+<div><i style="width:24.25%;left:0%" class=""></i></div>
+<b>1</b></div>
+<div class="axis">加报表日　/　行</div></div><div class="learnchart " data-chart="2" hidden>
+<div class="learnbar"><span>资产记录</span>
+<div><i style="width:97.0%;left:0%" class=""></i></div>
+<b>3</b></div>
+<div class="learnbar"><span>匹配结果</span>
+<div><i style="width:97.0%;left:0%" class=""></i></div>
+<b>3</b></div>
+<div class="learnbar"><span>日期或类型不符</span>
+<div><i style="width:0.0%;left:0%" class=""></i></div>
+<b>0</b></div>
+<div class="axis">再加类型　/　行</div></div></div></div>
+</div></div></div>
+<div class="wrap studygrid">
+<aside><div class="toc studytoc"><strong>本页导览</strong><a href="#data">来源与变量</a>
+<a href="#ch10">第 10 章　章末综合案例</a><a href="#ch12">第 12 章　章末综合案例</a><a href="#ch14">第 14 章　课后习题</a><a href="#ch21">第 21 章　课后习题</a><a href="#lab">数据与程序</a><a href="#checks">结果解读</a></div></aside>
+<article class="studytext">
+<section id="data"><div class="kicker">01　数据说明</div><h2>数据从哪里来？</h2>
+<p class="originline">国泰安 CSMAR，课堂版 v04　<span>36,494 条证券年度记录</span></p><p>课堂版已合并，2010–2025 年共 3,088 个证券代码。练习另编 A、B 两个虚构代码的 3 条资产和 4 条利润记录，演示如何核查连接键。真实表及其派生明细均须在许可环境使用。</p>
+<div class="sourcelinks"><a href="https://lianxhcn.github.io/dsed-data/cases/csmar.html" target="_blank" rel="noopener">数据来源说明 ↗</a></div>
+<div class="vardict"><div><code>table_name</code><b>报表</b><span>自编表按资产和利润分开，分表后再连接。</span></div><div><code>code</code><b>证券代码</b><span>对应课堂版 stkcd。代码不是永久企业标识。</span></div><div><code>report_date</code><b>报表日</b><span>对应原表 Accper。先核对报表日，再确定年度。</span></div><div><code>kind</code><b>报表类型</b><span>对应原表 Typrep。区分合并报表与母公司报表。</span></div><div><code>value</code><b>教学金额</b><span>自编数值，单位为万元。</span></div></div>
+<details class="peek"><summary>预览练习表　7 行</summary>
+<div class="scrolltab" role="region" tabindex="0" aria-label="练习表"><table><thead><tr><th>table_name</th><th>code</th><th>report_date</th><th>kind</th><th>value</th></tr></thead>
+<tbody><tr><td>资产</td><td>A</td><td>2023-12-31</td><td>合并</td><td>100</td></tr><tr><td>资产</td><td>A</td><td>2024-12-31</td><td>合并</td><td>120</td></tr><tr><td>资产</td><td>B</td><td>2024-12-31</td><td>合并</td><td>90</td></tr><tr><td>利润</td><td>A</td><td>2023-12-31</td><td>合并</td><td>8</td></tr><tr><td>利润</td><td>A</td><td>2024-12-31</td><td>合并</td><td>12</td></tr><tr><td>利润</td><td>A</td><td>2024-12-31</td><td>母公司</td><td>7</td></tr><tr><td>利润</td><td>B</td><td>2024-12-31</td><td>合并</td><td>9</td></tr></tbody></table></div></details></section>
+<section id="work"><div class="kicker">02　分章练习</div><h2>从问题到证据</h2>
+<section class="workstep" id="ch10">
+<div class="coursetitle"><b>第 10 章　数据获取、数据库与 SQL</b><em class="type0">章末综合案例</em></div>
+<h3>有多少条记录，多少个证券代码？</h3>
+<p>用 SQL 在两种报表中分别计算行数和不同证券代码数。比较 COUNT(*) 和 COUNT(DISTINCT code)。</p><details><summary>核对思路</summary><p>资产表 3 行、利润表 4 行，均有 2 个代码。课堂版 36,494 行对应 3,088 个代码，也不能只用行数估计企业数。</p></details></section><section class="workstep" id="ch12">
+<div class="coursetitle"><b>第 12 章　数据整合与样本构建</b><em class="type0">章末综合案例</em></div>
+<h3>哪几个字段共同标识一张报表？</h3>
+<p>依次按代码、代码加日期、代码加日期和类型做内连接。每次记录行数，查出哪些行配错。</p><details><summary>核对思路</summary><p>连接结果分别有 7、4、3 行。只用代码会跨期错配，再加日期仍会把母公司利润配给合并资产。选定口径后还要检查未匹配记录。</p></details></section><section class="workstep" id="ch14">
+<div class="coursetitle"><b>第 14 章　回归分析</b><em class="type1">课后习题</em></div>
+<h3>如何比较规模相近公司的负债率？</h3>
+<p class="needdata">需另取获授权的课堂表　<a href="#data">查看获取说明 ↑</a></p><p>在获授权的课堂表中用 lev 和 size 估计线性关系，随后加入行业和年份虚拟变量。对比同一批观测。</p><details><summary>核对思路</summary><p>先核对样本是否相同，再解释控制行业和共同年份差异后的条件关联。不要把关系直接解释为规模的因果效应。</p></details></section><section class="workstep" id="ch21">
+<div class="coursetitle"><b>第 21 章　聚类与降维</b><em class="type1">课后习题</em></div>
+<h3>财务指标的量纲会改变聚类吗？</h3>
+<p class="needdata">需另取获授权的课堂表　<a href="#data">查看获取说明 ↑</a></p><p>获授权后，在同一行业和年份选取 size、lev 和 roa，固定样本、组数和随机种子，对照标准化前后的聚类结果。</p><details><summary>核对思路</summary><p>比较各组的指标中心和成员变化。类别编号可以交换，不能按编号直接判定两次分类是否相同。</p></details></section></section>
+<section id="lab"><div class="kicker">03　动手复算</div><h2>数据与程序</h2>
+<p>下载实验包并解压，打开 Notebook 从头运行。也可以在命令行执行 <code>python csmar.py</code>。两种程序都内嵌相同的练习表，只需 Python 3 标准库。</p>
+<div class="filelist">
+<a class="btn" href="../files/csmar/csmar.zip" download>完整实验包 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+<a href="../files/csmar/csmar.csv" download>练习表 CSV <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a href="../files/csmar/csmar.ipynb" download>Jupyter Notebook <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a href="../files/csmar/csmar.py" download>Python 脚本 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div>
+<details class="peek"><summary>查看主要计算步骤</summary><pre tabindex="0">import sqlite3
+con = sqlite3.connect(&#39;:memory:&#39;)
+con.execute(&#39;CREATE TABLE records(table_name,code,report_date,kind,value REAL)&#39;)
+con.executemany(&#39;INSERT INTO records VALUES(?,?,?,?,?)&#39;,[tuple(r.values()) for r in data])
+print(con.execute(&#39;SELECT table_name,COUNT(*),COUNT(DISTINCT code) FROM records GROUP BY table_name&#39;).fetchall())
+for label, fields in [(&#39;只用代码&#39;,&#39;code&#39;),(&#39;加报表日&#39;,&#39;code,report_date&#39;),(&#39;再加类型&#39;,&#39;code,report_date,kind&#39;)]:
+    # fields 只来自上方固定清单
+    sql = &#39;SELECT a.code,a.report_date,b.report_date,a.kind,b.kind FROM records a JOIN records b USING(&#39;+fields+&#39;) WHERE a.table_name=? AND b.table_name=?&#39;
+    pairs = con.execute(sql,(&#39;资产&#39;,&#39;利润&#39;)).fetchall()
+    report(label,&#39;行&#39;,[(&#39;资产记录&#39;,3),(&#39;匹配结果&#39;,len(pairs)),(&#39;日期或类型不符&#39;,sum(x[1]!=x[2] or x[3]!=x[4] for x in pairs))])
+con.close()</pre></details></section>
+<section id="checks"><div class="kicker">04　结果解读</div><h2>这些结果能说明什么？</h2>
+<p>只按代码连接，3 条资产记录会得到 7 行。补上报表日后仍有 4 行，继续匹配报表类型才恢复到 3 行。这是自编例子的结果，真实表还要检查键是否唯一。</p><blockquote>示例展示连接规则。第 14、21 章延伸题需要另行取得获授权的课堂表。</blockquote>
+<details class="peek"><summary>与程序输出逐项核对</summary><pre tabindex="0">行数 7
+[(&#39;利润&#39;, 4, 2), (&#39;资产&#39;, 3, 2)]
+只用代码 (行)
+资产记录 3
+匹配结果 7
+日期或类型不符 4
+加报表日 (行)
+资产记录 3
+匹配结果 4
+日期或类型不符 1
+再加类型 (行)
+资产记录 3
+匹配结果 3
+日期或类型不符 0</pre></details></section>
+<div class="turn"><a href="../index.html#chapters">← 章节索引</a><a href="../hybrid/index.html">下一项　混合办公 →</a></div>
+</article></div></main>
+<footer><div class="wrap"><div><b>《数据分析：从问题到证据》配套数据集</b> <span>试编版</span>
+<p>封面为 AI 辅助绘制的大学生学习场景。数据来源与使用范围见各条目。本站仅供教学与学习使用。</p></div><a href="#top">回到页首 ↑</a></div></footer>
+</body></html>

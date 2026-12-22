@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="同一批小时，换一个指标会选中同一模型吗？ 同样的 2,168 个评估小时，误差越小越好。留意线性回归与单棵树的位置。">
+
+<title>华盛顿共享单车 | 配套数据集 | 数据分析：从问题到证据</title>
+<link rel="icon" type="image/svg+xml" href="../assets/book.svg">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/study.css">
+<script src="../assets/offline.js" defer></script>
+<script src="../assets/downloads.js" defer></script>
+<script src="../assets/reader.js" defer></script>
+</head>
+<body id="top" class="study">
+<a href="#main" class="skip">跳至正文</a>
+<header><div class="wrap nav">
+<a href="../index.html" class="brand"><img alt="" src="../assets/book.svg" width="41" height="41"><b>数据分析：从问题到证据</b></a>
+<nav aria-label="主导航">
+<a href="../index.html" data-nav="top" >首页</a>
+<a href="../index.html#local" data-nav="local">课堂选读</a>
+<a href="../index.html#chapters" data-nav="chapters">章节索引</a>
+<a href="../index.html#datasets" data-nav="datasets" aria-current="page">数据目录</a>
+<a href="../index.html#labs" data-nav="labs">实验材料</a>
+<a class="external" href="https://lianxhcn.github.io/data-cases/" target="_blank" rel="noopener">数据分析 · 案例库 ↗</a>
+</nav></div></header>
+<main id="main"><div class="learnbanner">
+<div class="wrap">
+<div class="trail"><a href="../index.html">配套数据集</a>　/　<a href="../index.html#datasets">数据目录</a>　/　共享单车</div>
+<div class="learnlead"><div class="learncopy">
+<div class="eyebrow">误差汇总　/　第 17、19、20 章</div>
+<h1>华盛顿共享单车</h1>
+<h2>同一批小时，换一个指标会选中同一模型吗？</h2><p>同样的 2,168 个评估小时，误差越小越好。留意线性回归与单棵树的位置。</p>
+<div class="actions"><a class="btn" href="#work">按章节练习 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="textlink" href="../files/capital/capital.zip" download>下载实验包 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div></div>
+<div class="interactive">
+<div class="graphtop"><b>动手比较</b><small>切换查看结果</small></div>
+<div class="flip" aria-label="切换比较方式"><button type="button" data-choice="0" aria-pressed="true">MAE</button><button type="button" data-choice="1" aria-pressed="false">RMSE</button></div>
+<div aria-live="polite">
+<div class="learnchart " data-chart="0" >
+<div class="learnbar"><span>上周同小时</span>
+<div><i style="width:97.0%;left:0%" class=""></i></div>
+<b>70.17</b></div>
+<div class="learnbar"><span>线性回归</span>
+<div><i style="width:61.90517316465364%;left:0%" class=""></i></div>
+<b>44.78</b></div>
+<div class="learnbar"><span>单棵树</span>
+<div><i style="width:58.34740788339679%;left:0%" class=""></i></div>
+<b>42.21</b></div>
+<div class="learnbar"><span>随机森林</span>
+<div><i style="width:45.03874947100383%;left:0%" class=""></i></div>
+<b>32.58</b></div>
+<div class="learnbar"><span>梯度提升</span>
+<div><i style="width:37.22769585316218%;left:0%" class=""></i></div>
+<b>26.93</b></div>
+<div class="axis">MAE　/　次/小时　数值越小越好</div></div><div class="learnchart " data-chart="1" hidden>
+<div class="learnbar"><span>上周同小时</span>
+<div><i style="width:97.0%;left:0%" class=""></i></div>
+<b>117.07</b></div>
+<div class="learnbar"><span>线性回归</span>
+<div><i style="width:55.78155079682877%;left:0%" class=""></i></div>
+<b>67.32</b></div>
+<div class="learnbar"><span>单棵树</span>
+<div><i style="width:56.8057049681469%;left:0%" class=""></i></div>
+<b>68.56</b></div>
+<div class="learnbar"><span>随机森林</span>
+<div><i style="width:43.611850292153335%;left:0%" class=""></i></div>
+<b>52.63</b></div>
+<div class="learnbar"><span>梯度提升</span>
+<div><i style="width:35.93052591744556%;left:0%" class=""></i></div>
+<b>43.36</b></div>
+<div class="axis">RMSE　/　次/小时　数值越小越好</div></div></div></div>
+</div></div></div>
+<div class="wrap studygrid">
+<aside><div class="toc studytoc"><strong>本页导览</strong><a href="#data">来源与变量</a>
+<a href="#ch17">第 17 章　章末综合案例</a><a href="#ch19">第 19 章　章末综合案例</a><a href="#ch20">第 20 章　选做拓展</a><a href="#lab">数据与程序</a><a href="#checks">结果解读</a></div></aside>
+<article class="studytext">
+<section id="data"><div class="kicker">01　数据说明</div><h2>数据从哪里来？</h2>
+<p class="originline">Fanaee-T 与 Gama，UCI 275，小时表　<span>17,379 条小时记录</span></p><p>每到整点预测该小时的租借总量。只用日历和当时可得的历史信息。原表存在 165 个整点缺口。表内为 2012 年第四季度 2,168 个共同评估小时上的历史试验，原数据标注 CC BY 4.0。</p>
+<div class="sourcelinks"><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">原数据许可 · CC BY 4.0 ↗</a><a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset" target="_blank" rel="noopener">UCI 数据 ↗</a></div>
+<div class="vardict"><div><code>model</code><b>预测方法</b><span>同一模型的不同误差指标写在同一行。</span></div><div><code>hours</code><b>评估小时数</b><span>共同评分的时段，不能跨行相加。</span></div><div><code>mae</code><b>平均绝对误差</b><span>每小时平均相差多少次，越小越好。</span></div><div><code>rmse</code><b>均方根误差</b><span>平方后平均再开方，对大误差更敏感。</span></div></div>
+<details class="peek"><summary>预览练习表　5 行</summary>
+<div class="scrolltab" role="region" tabindex="0" aria-label="练习表"><table><thead><tr><th>model</th><th>hours</th><th>mae</th><th>rmse</th></tr></thead>
+<tbody><tr><td>上周同小时</td><td>2168</td><td>70.1655904059</td><td>117.0672479572</td></tr><tr><td>线性回归</td><td>2168</td><td>44.7795157142</td><td>67.3215735935</td></tr><tr><td>单棵树</td><td>2168</td><td>42.2059827092</td><td>68.5576035968</td></tr><tr><td>随机森林</td><td>2168</td><td>32.5790767812</td><td>52.6342195054</td></tr><tr><td>梯度提升</td><td>2168</td><td>26.9288995772</td><td>43.3637916166</td></tr></tbody></table></div></details></section>
+<section id="work"><div class="kicker">02　分章练习</div><h2>从问题到证据</h2>
+<section class="workstep" id="ch17">
+<div class="coursetitle"><b>第 17 章　机器学习基础</b><em class="type0">章末综合案例</em></div>
+<h3>线性模型能超过上周同小时基准吗？</h3>
+<p>计算两者平均绝对误差的差。写出整点时已经知道和还不知道的信息各一项。</p><details><summary>核对思路</summary><p>平均绝对误差约少 25.39 次/小时。星期几已知，当小时结束后的天气实况和租借总量不可提前使用。滞后量按整点网格对齐。</p></details></section><section class="workstep" id="ch19">
+<div class="coursetitle"><b>第 19 章　树模型与集成学习</b><em class="type0">章末综合案例</em></div>
+<h3>线性回归和单棵树，谁的误差更小？</h3>
+<p>固定预测时点、特征与测试时段，用两种指标分别比较线性模型、单树和集成方法。</p><details><summary>核对思路</summary><p>单树的平均绝对误差低于线性模型，均方根误差却略高。梯度提升在本次两项指标上均较低，不能推断它在其他时期总是最好。</p></details></section><section class="workstep" id="ch20">
+<div class="coursetitle"><b>第 20 章　神经网络基础</b><em class="type2">选做拓展</em></div>
+<h3>手算一次小型网络的输出</h3>
+<p>设输入为工作日标记 1 和上小时租借量除以 100 后的值 2。隐藏单元取 max(0, 0.5x₁ + 0.3x₂ − 0.2)，输出为 100 倍的隐藏值。</p><details><summary>核对思路</summary><p>隐藏值为 0.9，输出为 90 次。输入和权重均为教学假设，不能把结果写进真实试验的误差表。</p></details></section></section>
+<section id="lab"><div class="kicker">03　动手复算</div><h2>数据与程序</h2>
+<p>下载实验包并解压，打开 Notebook 从头运行。也可以在命令行执行 <code>python capital.py</code>。两种程序都内嵌相同的练习表，只需 Python 3 标准库。</p>
+<div class="filelist">
+<a class="btn" href="../files/capital/capital.zip" download>完整实验包 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+<a href="../files/capital/capital.csv" download>练习表 CSV <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a href="../files/capital/capital.ipynb" download>Jupyter Notebook <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a><a href="../files/capital/capital.py" download>Python 脚本 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div>
+<details class="peek"><summary>查看主要计算步骤</summary><pre tabindex="0">assert {int(r[&#39;hours&#39;]) for r in data} == {2168}
+for metric in [&#39;mae&#39;,&#39;rmse&#39;]:
+    values = [(r[&#39;model&#39;],float(r[metric])) for r in data]
+    report(metric.upper(),&#39;次/小时&#39;,values)
+    print(&#39;本次最小值对应&#39;,min(values,key=lambda v:v[1])[0])</pre></details></section>
+<section id="checks"><div class="kicker">04　结果解读</div><h2>这些结果能说明什么？</h2>
+<p>从上周同小时基准换成梯度提升，平均绝对误差从 70.17 降到 26.93 次/小时。比较单树与线性回归时，选择 MAE 或 RMSE 可能得到不同结论。</p><blockquote>误差表可复核模型比较。重新训练需要从上游获得小时记录。小时总量不含起讫站，不能从中还原站点网络。</blockquote>
+<details class="peek"><summary>与程序输出逐项核对</summary><pre tabindex="0">行数 5
+MAE (次/小时)
+上周同小时 70.166
+线性回归 44.78
+单棵树 42.206
+随机森林 32.579
+梯度提升 26.929
+本次最小值对应 梯度提升
+RMSE (次/小时)
+上周同小时 117.067
+线性回归 67.322
+单棵树 68.558
+随机森林 52.634
+梯度提升 43.364
+本次最小值对应 梯度提升</pre></details></section>
+<div class="turn"><a href="../index.html#chapters">← 章节索引</a><a href="../ck/index.html">下一项　快餐店就业 →</a></div>
+</article></div></main>
+<footer><div class="wrap"><div><b>《数据分析：从问题到证据》配套数据集</b> <span>试编版</span>
+<p>封面为 AI 辅助绘制的大学生学习场景。数据来源与使用范围见各条目。本站仅供教学与学习使用。</p></div><a href="#top">回到页首 ↑</a></div></footer>
+</body></html>
