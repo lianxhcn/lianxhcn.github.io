@@ -533,3 +533,8 @@ html:not(.labs-ready) .lab label:has(#credit-threshold) {display:none}
  #trademarks-tab-03 .scroll td.value-col {min-width:0;white-space:nowrap}
  .article .scroll .value-col {font-variant-numeric:tabular-nums}
 }
+@media screen and (max-width:480px){header .brand small{display:none}}
+@media screen and (max-width:360px){
+ .hero .eyebrow{letter-spacing:0}
+ .hero .eyebrow i{width:18px;margin-right:6px}
+}

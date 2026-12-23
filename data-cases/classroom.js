@@ -28,7 +28,9 @@
     document.title =
       (pane.id === "guide"
         ? "先买后付 · 课程与材料"
-        : pane.querySelector("h1").textContent) + " | 数据分析教程"
+        : pane.querySelector("h1").textContent) +
+      " | " +
+      document.querySelector(".brand b").textContent
     document.querySelector(".skip").href = "#" + pane.id
     id("up").href = "#" + pane.id
     const targetSide = pane.querySelector(".side")

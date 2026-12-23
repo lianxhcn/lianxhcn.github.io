@@ -1,4 +1,4 @@
-# Terra 的交易网络 | 《数据分析教程》教学算例
+# Terra 的交易网络 | 《数据分析：从问题到证据》教学算例
 # 仅使用 Python 3 标准库。请将本页的 CSV 和本程序放在同一目录。
 from pathlib import Path
 import csv
